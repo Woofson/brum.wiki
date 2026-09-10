@@ -1,0 +1,32 @@
+### 🐻 Brum Documentation
+
+- **[Home](Home)**
+- **[Installation Guide](Installation-Guide)**
+- **[Configuration Reference](Configuration)**
+
+---
+
+### 🧰 Core Features & Tools
+- **[ChewToys Power Tools](ChewToys)**
+- **[Keyboard Shortcuts](Keyboard-Shortcuts)**
+- **[Protocols & Remote VFS](Protocols-and-VFS)**
+- **[Encrypted Vaults](Encrypted-Vaults)**
+- **[Themes & Palette](Themes-and-Palette)**
+
+---
+
+### 🚀 Deployment & Operations
+- **[Docker Deployment](Docker-Deployment)**
+- **[Proxmox LXC Setup](Proxmox-LXC-Setup)**
+- **[Reverse Proxy & TLS](Reverse-Proxy-and-TLS)**
+- **[Windows Desktop Edition](Windows-Desktop)**
+- **[QA & Verification](QA-and-Testing)**
+
+---
+
+### 🌐 Links & Ecosystem
+- **[GitHub Repository](https://github.com/Woofson/brum)**
+- **[Crates.io Package](https://crates.io/crates/brum)**
+- **[Arch Linux AUR](https://aur.archlinux.org/packages/brum)**
+- **[Docker GHCR](https://ghcr.io/woofson/brum)**
+- **[Woofsons Lab](https://www.arf.ac)**

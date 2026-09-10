@@ -1,4 +1,4 @@
-# <img src="../assets/brum_commanderdog_legacy.webp" alt="Brum Logo" height="36" style="vertical-align: -6px; margin-right: 8px;" /> Remote Protocols & VFS Guide
+# <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/brum.png" alt="Brum Logo" height="36" style="vertical-align: -6px; margin-right: 8px;" /> Remote Protocols & VFS Guide
 
 Brum includes a zero-leakage, multi-protocol Virtual Filesystem (VFS) client engine directly integrated into the panel manager.
 

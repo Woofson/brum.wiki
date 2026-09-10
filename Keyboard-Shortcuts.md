@@ -1,4 +1,4 @@
-# <img src="../assets/brum_commanderdog_legacy.webp" alt="Brum Logo" height="36" style="vertical-align: -6px; margin-right: 8px;" /> Keyboard Shortcuts & Navigation Guide
+# <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/brum.png" alt="Brum Logo" height="36" style="vertical-align: -6px; margin-right: 8px;" /> Keyboard Shortcuts & Navigation Guide
 
 Brum provides orthodox keyboard-driven power navigation paired with intuitive mouse and touch gestures.
 

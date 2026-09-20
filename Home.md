@@ -10,6 +10,7 @@
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License MIT" />
     <a href="https://aur.archlinux.org/packages/brum"><img src="https://img.shields.io/badge/arch_aur-brum-blue?style=flat-square" alt="Arch AUR" /></a>
     <a href="https://ghcr.io/woofson/brum"><img src="https://img.shields.io/badge/docker_ghcr-linux%2Famd64-cyan?style=flat-square" alt="Docker GHCR" /></a>
+    <a href="https://ko-fi.com/J7P327BXTR"><img src="https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=kofi&logoColor=white" alt="Support on Ko-fi" /></a>
   </p>
 </div>
 
@@ -85,6 +86,14 @@ All operational runbooks, platform guides, and security manuals are organized in
 * [**Themes & Palette Guide**](Themes-and-Palette) — Woofsons Amber design tokens and custom themes.
 * [**Product Roadmap**](ROADMAP.md) — Active milestones, sprint backlog, and architecture plans.
 * [**Changelog**](CHANGELOG.md) — Release notes and version history.
+
+---
+
+## Support & Contributions
+
+If you find **Brum** useful and would like to support ongoing development, consider buying a coffee:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/J7P327BXTR)
 
 ---
 

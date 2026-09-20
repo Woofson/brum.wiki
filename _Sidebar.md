@@ -26,6 +26,7 @@
 ---
 
 ### 🌐 Links & Ecosystem
+- **[Support on Ko-fi](https://ko-fi.com/J7P327BXTR)**
 - **[GitHub Repository](https://github.com/Woofson/brum)**
 - **[Crates.io Package](https://crates.io/crates/brum)**
 - **[Arch Linux AUR](https://aur.archlinux.org/packages/brum)**

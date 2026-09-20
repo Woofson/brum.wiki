@@ -8,6 +8,7 @@
 
 ### 🧰 Core Features & Tools
 - **[ChewToys Power Tools](ChewToys)**
+- **[Advanced Sharing & Portals](Advanced-Sharing-and-Client-Portals)**
 - **[Keyboard Shortcuts](Keyboard-Shortcuts)**
 - **[Protocols & Remote VFS](Protocols-and-VFS)**
 - **[Encrypted Vaults](Encrypted-Vaults)**

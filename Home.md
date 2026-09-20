@@ -77,6 +77,7 @@ All operational runbooks, platform guides, and security manuals are organized in
 * [**Configuration Guide (`config.toml`)**](Configuration) — Master config options, storage roots, sandboxing.
 * [**Remote Protocols & VFS Guide**](Protocols-and-VFS) — SFTP, SMB, NFS, WebDAV, S3, Proton Drive, Hetzner.
 * [**Transparent Encrypted Vaults Guide**](Encrypted-Vaults) — Argon2id + AES-256-GCM in-memory containers.
+* [**Advanced Sharing & Client Portals**](Advanced-Sharing-and-Client-Portals) — Public links, granular ACLs, dynamic watermarking, upload dropzones.
 * [**Windows Desktop & Packaging**](Windows-Desktop) — Winget, Scoop, NSIS Setup, MSI, and Portable ZIP.
 * [**Docker Deployment Guide**](Docker-Deployment) — Compose, Portainer, and volume persistence.
 * [**Proxmox VE & LXC Containers**](Proxmox-LXC-Setup) — 1-click Debian LXC container setup.

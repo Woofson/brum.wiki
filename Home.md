@@ -1,7 +1,7 @@
 # <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/brum.png" alt="Brum Logo" height="36" style="vertical-align: -6px; margin-right: 8px;" /> Brum
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/CommanderDog3.png" alt="Brum Web & Desktop Environment" width="800" />
+  <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/brum2.png" alt="Brum Web & Desktop Environment" width="800" />
   <p><em>Multi-Pane Web Environment (File Commander/Manager) — By Woofson</em></p>
   
   <p>

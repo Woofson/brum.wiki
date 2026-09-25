@@ -1,11 +1,11 @@
-# <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/brum.png" alt="Brum Logo" height="36" style="vertical-align: -6px; margin-right: 8px;" /> Brum
+# <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/brum_commanderdog_legacy.webp" alt="Brum Logo" height="36" style="vertical-align: -6px; margin-right: 8px;" /> Brum
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/brum2.png" alt="Brum Web & Desktop Environment" width="800" />
   <p><em>Multi-Pane Web Environment (File Commander/Manager) — By Woofson</em></p>
-  
   <p>
-    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v0.8.2-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
+    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.1.0-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
+    <a href="https://crates.io/crates/brum"><img src="https://img.shields.io/crates/v/brum?style=flat-square&color=f59e0b" alt="Crates.io" /></a>
     <img src="https://img.shields.io/badge/rust-2021_edition-orange?style=flat-square" alt="Rust 2021" />
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License MIT" />
     <a href="https://aur.archlinux.org/packages/brum"><img src="https://img.shields.io/badge/arch_aur-brum-blue?style=flat-square" alt="Arch AUR" /></a>
@@ -18,9 +18,11 @@
 
 ## Why Brum?
 
-* **Blazing Fast Orthodox Multi-Pane Manager**: 1-to-4 dynamic panels (`Alt+1`–`4`), orthodox keyboard shortcuts (<kbd>F1</kbd>–<kbd>F10</kbd>), fast branch view, and sub-millisecond path traversal.
-* **18+ Built-in Power ChewToys**: Integrated utilities replacing 10+ standalone apps (NoteDog Notes, AMP Jukebox, Tetra Arcade, PDF Studio, ConvertX, Slide-Up PTY Terminal, and Delta Backup).
-* **Universal Remote VFS**: Direct zero-leakage client for SFTP/SSH, SMB/Windows Shares, NFS, S3 Cloud Storage, WebDAV, Proton Drive, and Hetzner Storage Box.
+* **Instant 0ms Orthodox Multi-Pane Manager**: 1-to-4 dynamic panels (`Alt+1`–`4`), orthodox keyboard shortcuts (<kbd>F1</kbd>–<kbd>F10</kbd>), fast branch view, frame-0 optimistic pre-rendering, and directory fast caching.
+* **Dual-Mode Floating & Dockable Core Functions**: 19+ integrated native power tools that freely toggle between floating desktop windows and in-pane docking with zero iframe overhead (3D CAD Studio, File Splitter & Combiner, PDF Studio, Sharing Center, Disk Usage Analyzer, Notes, Audio Player, Media Player, Persistent Terminal, Duplicate Finder, Batch Renamer, Hex Editor, Tag Editor, Log Viewer, Format Converter, Delta Backup, and XDG Trash Suite).
+* **Synchronized Scrolling & Relative Navigation**: Mirrored viewport scrolling and relative subfolder navigation across active panels with loop prevention.
+* **Universal Remote & Client VFS**: Direct zero-leakage client for SFTP/SSH, SMB/Windows Shares, NFS, S3 Cloud Storage, WebDAV, Proton Drive, Hetzner Storage Box, and browser-native Client Local Folder mounts (`client://`).
+* **OpenID Connect (OIDC) & SSO Authentication**: Enterprise identity provider integration (Authentik, Keycloak, generic OIDC) with PKCE flow and token lifecycle management.
 * **Zero-Knowledge Encrypted Vaults**: Password-protected `.cdvault` containers with Argon2id + AES-256-GCM RAM-only virtual streaming (no plaintext ever touches disk).
 * **Dual Mode**: Run as a standalone native desktop app (Windows & Linux with tiling WM support) or as a headless web server.
 
@@ -53,39 +55,50 @@ cargo run --release        # Open http://localhost:3140 in your browser
 
 ---
 
-## Built-in "ChewToys" Suite
+## Built-in Native Core Functions & Chewtoys Suite
 
-| ChewToy | Description | Replaced Utility |
+| Core Function | Description | Replaced Utility |
 | :--- | :--- | :--- |
-| **Notes** (NoteDog) | Markdown notebook, interactive checklists, version snapshots, and encrypted notes | Obsidian / Joplin |
-| **AMP** | Audio player, jukebox, windowshade mode, 10-band EQ, 60 FPS visualizer, .m3u playlists | Winamp / XMPlay |
-| **Bite! Terminal** | Slide-Up WebSocket PTY terminal with bundled Nerd Fonts in active directory | PuTTY / Web SSH |
-| **Sync Studio** | Block-level binary delta replication (4 profiles), scheduler, and webhooks | Bvckup 2 / SyncToy |
-| **PDF Studio** | Pure-Rust visual PDF page reordering, splitting, 90° rotation, and merger | PDFsam / Acrobat |
-| **ConvertX** | Browser-native image, audio, video, and document format transcoding | HandBrake / CloudConvert |
-| **Vaults** | Zero-leakage AES-256-GCM in-memory encrypted virtual filesystem containers | Cryptomator / VeraCrypt |
-| **Tetra** | 60 FPS arcade canvas game, SRS rotation, DAS/ARR tuning & sync leaderboard | Desktop Distractions |
-| **DiffDog** | Side-by-side text/code diffs and cryptographic directory comparison matrix | Beyond Compare / WinMerge |
+| **3D CAD Studio** | Interactive 3D model & mesh viewer (STL, OBJ, DXF, PLY, STEP wireframe, slicing plane) | Blender / MeshLab / FreeCAD |
+| **File Splitter & Combiner** | Chunk-based binary file splitting, MD5/SHA-256 integrity checks, and recombining | HJSplit / GSplit / 7-Zip |
+| **PDF Studio** | Pure-Rust visual PDF page reordering, splitting, 90° rotation, page extraction & merger | PDFsam / Acrobat |
+| **Sharing Center** | Public file & folder link sharing, passcodes, expiration rules, client upload dropzones | Nextcloud Share / Dropbox |
+| **Disk Usage Analyzer** | Interactive disk usage analyzer, directory distribution bar charts & top files inspector | WinDirStat / Baobab / ncdu |
+| **Notes** | SQLite-backed Markdown notebook, checklists, version snapshots, and encrypted notes | Obsidian / Joplin |
+| **Audio Player & Media** | Audio player, mini-pills, windowshade mode, 10-band EQ, 60 FPS visualizer, .m3u playlists | Winamp / XMPlay |
+| **Bite! Terminal** | Persistent slide-up WebSocket PTY terminal with bundled JetBrainsMono Nerd Fonts | PuTTY / Web SSH |
+| **XDG Trash Suite** | Linux XDG specification-compliant trash bin, `.trashinfo` metadata & 1-click restore | trash-cli / Recycle Bin |
+| **Duplicate Finder** | Multi-stage hash scanner (Blake3, SHA-256, MD5) with smart cleanup and filters | Czkawka / DupeGuru |
+| **Batch Renamer** | Multi-pattern regex substitutions, auto-numbering, prefix/suffix, case transformations | Advanced Renamer |
+| **Hex Editor** | Hexadecimal & ASCII binary byte inspector with search, jump to offset, and in-place editing | HxD / Hex Fiend |
+| **Tag Editor & EXIF** | Audio ID3v1/ID3v2 metadata & album art editor, sequential auto-numberer & EXIF inspector | Mp3tag / ExifTool |
+| **Log Viewer** | Real-time log tailing, regex & inverted filters, log level parsing, and autoscroll | lnav / tail -f |
+| **Format Converter** | Browser-native image, audio, video, and document format transcoding | HandBrake / CloudConvert |
+| **Sync & Replication** | Block-level binary delta replication (4 profiles), scheduler, and webhooks | Bvckup 2 / SyncToy |
+| **Encrypted Vaults** | Zero-leakage AES-256-GCM in-memory encrypted virtual filesystem containers | Cryptomator / VeraCrypt |
+| **Diff & Comparison** | Side-by-side text/code diffs and cryptographic directory comparison matrix | Beyond Compare / WinMerge |
+| **Tetrion (Chewtoy)** | 60 FPS arcade canvas game, SRS rotation, DAS/ARR tuning & sync leaderboard | Desktop Distractions |
 
 ---
 
 ## Documentation & User Manuals
 
-All operational runbooks, platform guides, and security manuals are organized in [**`manuals/`**](manuals/README.md):
-
-* [**Power Tools & ChewToys Manual**](ChewToys) — Notes Studio, AMP, Terminal, PDF Toolkit, Vaults.
+* [**Power Tools & Chewtoys Manual**](ChewToys) — 3D CAD Studio, Splitter & Combiner, PDF Studio, Sharing Center, Disk Usage, Notes, Audio Player, Terminal, Vaults, XDG Trash.
+* [**Plugin & Chewtoy Development**](Plugin-and-Chewtoy-Development) — Modular `.grr` extension packages, `plugin.toml`, and runtime API.
 * [**Keyboard Shortcuts & Navigation**](Keyboard-Shortcuts) — Orthodox <kbd>F1</kbd>–<kbd>F10</kbd> keys, audio player keys, touch gestures.
 * [**Configuration Guide (`config.toml`)**](Configuration) — Master config options, storage roots, sandboxing.
 * [**Remote Protocols & VFS Guide**](Protocols-and-VFS) — SFTP, SMB, NFS, WebDAV, S3, Proton Drive, Hetzner.
 * [**Transparent Encrypted Vaults Guide**](Encrypted-Vaults) — Argon2id + AES-256-GCM in-memory containers.
 * [**Advanced Sharing & Client Portals**](Advanced-Sharing-and-Client-Portals) — Public links, granular ACLs, dynamic watermarking, upload dropzones.
+* [**Authentik & OIDC SSO Guide**](Authentik-and-OIDC-SSO) — Enterprise OpenID Connect identity provider configuration.
+* [**Android & Termux Guide**](Android-and-Termux) — Termux setup, Termux:Boot autostart, and Wi-Fi Fleet nodes.
 * [**Windows Desktop & Packaging**](Windows-Desktop) — Winget, Scoop, NSIS Setup, MSI, and Portable ZIP.
 * [**Docker Deployment Guide**](Docker-Deployment) — Compose, Portainer, and volume persistence.
 * [**Proxmox VE & LXC Containers**](Proxmox-LXC-Setup) — 1-click Debian LXC container setup.
 * [**Reverse Proxy & Mesh VPN Guide**](Reverse-Proxy-and-TLS) — Tailscale, NetBird, Caddy 2, Nginx, Traefik, Cloudflare.
 * [**Themes & Palette Guide**](Themes-and-Palette) — Woofsons Amber design tokens and custom themes.
-* [**Product Roadmap**](ROADMAP.md) — Active milestones, sprint backlog, and architecture plans.
-* [**Changelog**](CHANGELOG.md) — Release notes and version history.
+* [**QA & Verification Matrix**](QA-and-Testing) — Test matrix, unit test suites, and release checklists.
+* [**Changelog**](https://github.com/Woofson/brum/blob/main/CHANGELOG.md) — Release notes and version history.
 
 ---
 
@@ -100,4 +113,3 @@ If you find **Brum** useful and would like to support ongoing development, consi
 ## License
 
 MIT License © [Bolt J Woofson](https://www.arf.ac) @ Woofsons Lab
-

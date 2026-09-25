@@ -7,7 +7,8 @@
 ---
 
 ### 🧰 Core Features & Tools
-- **[ChewToys Power Tools](ChewToys)**
+- **[Chewtoys & Core Functions](ChewToys)**
+- **[Plugin & Chewtoy Development](Plugin-and-Chewtoy-Development)**
 - **[Advanced Sharing & Portals](Advanced-Sharing-and-Client-Portals)**
 - **[Keyboard Shortcuts](Keyboard-Shortcuts)**
 - **[Protocols & Remote VFS](Protocols-and-VFS)**
@@ -18,7 +19,9 @@
 
 ### 🚀 Deployment & Operations
 - **[Docker Deployment](Docker-Deployment)**
+- **[Authentik & OIDC SSO](Authentik-and-OIDC-SSO)**
 - **[Proxmox LXC Setup](Proxmox-LXC-Setup)**
+- **[Android & Termux Guide](Android-and-Termux)**
 - **[Reverse Proxy & TLS](Reverse-Proxy-and-TLS)**
 - **[Windows Desktop Edition](Windows-Desktop)**
 - **[QA & Verification](QA-and-Testing)**

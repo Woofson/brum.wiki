@@ -7,7 +7,7 @@
 ---
 
 ### 🧰 Core Features & Tools
-- **[Chewtoys & Core Functions](ChewToys)**
+- **[Chewtoys & Core Functions](Chewtoys)**
 - **[Plugin & Chewtoy Development](Plugin-and-Chewtoy-Development)**
 - **[Advanced Sharing & Portals](Advanced-Sharing-and-Client-Portals)**
 - **[Keyboard Shortcuts](Keyboard-Shortcuts)**

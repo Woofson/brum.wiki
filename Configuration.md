@@ -24,7 +24,7 @@ Brum discovers its configuration in the following order of precedence:
 
 ```toml
 # ==============================================================================
-# Brum Master Configuration (v1.2.1)
+# Brum Master Configuration (v1.6.1)
 # ==============================================================================
 
 [server]
@@ -132,7 +132,7 @@ global_summon_hotkey = "Super+C"
 default_theme = "amber-charcoal"
 
 [auth]
-# Authentication backend: "pam" (Linux system users) or "internal" (SQLite) or "mixed"
+# Authentication backend: "pam" (Linux PAM) or "windows" (Windows SAM / LogonUserW) or "internal" (SQLite) or "mixed"
 backend = "pam"
 
 # Allow guest / anonymous read-only browsing (default: false)
@@ -157,6 +157,23 @@ default_home_template = "/home/{username}"
 force_sso_only = false
 button_icon = "shield-check"
 
+[sftp]
+# SSH/SFTP Host Key Verification:
+# - "strict"     : Strict host key checking against known_hosts (rejects unknown keys)
+# - "accept-new" : Trust On First Use (TOFU) - automatically accepts and saves new host keys
+# - "off"        : Disables host key verification (insecure, useful for lab testing)
+host_key_checking = "accept-new"
+# Optional explicit path to custom known_hosts file (defaults to ~/.ssh/known_hosts)
+known_hosts_file = ""
+
+[usb]
+# Hardware USB & removable storage auto-detection
+enabled = true
+# Auto-mount discovered USB block devices upon insertion
+auto_mount = false
+# Mount parent directory for removable media
+mount_base = "/media/brum"
+
 [fleet]
 # Enable multi-node fleet manager and remote node auto-discovery
 enabled = true
@@ -166,6 +183,8 @@ id = "hetzner-backup"
 name = "Hetzner Storage Box"
 url = "https://backup.example.com:3140"
 token = "api_token_here"
+# Routing mode: "auto" | "proxy" | "direct"
+proxy_mode = "auto"
 # Optional default start path on this remote node (leave empty for auto home discovery)
 default_path = ""
 # Read-only fleet node flag
@@ -197,7 +216,7 @@ By setting `allow_entire_system = false`, Brum enforces strict sandboxing:
 
 Brum automatically embeds full build metadata at compile time adhering to **SemVer 2.0.0 (Section 10)**:
 * Query build details via CLI: `brum --version` or `brum.exe -v`
-  * Example output: `Brum v1.2.1 (build #419 · commit 8f42092 · 2026-09-27 21:33:00 UTC · x86_64-pc-windows-gnu)`
+  * Example output: `Brum v1.6.1 (build #419 · commit 8f42092 · 2026-09-30 14:00:00 UTC · x86_64-pc-windows-gnu)`
 * Query status and build info via REST API: `GET /api/system/status` or `GET /api/health`
 * Inspect build metadata in the UI: Open **Settings (Tab 10: About)** or the standalone **About Brum** modal to view the build number (`#419`), git commit hash, and UTC compilation timestamp.
 

@@ -24,7 +24,7 @@ curl -fsSL https://raw.githubusercontent.com/Woofson/brum/main/scripts/lxc-insta
 
 Once installed, Brum is running and enabled on boot:
 - **URL**: `http://<CONTAINER_IP>:3140`
-- **Default Credentials**: `admin` / `brum` (Change after first login!)
+- **Initial Credentials**: Username `admin`. The dynamic initial password is printed during install and logged in `journalctl -u brum` (or log in directly using your Linux container root/system user via PAM).
 
 ---
 
@@ -37,7 +37,7 @@ If you built or downloaded the `.deb` release package:
 apt-get update && apt-get install -y ca-certificates tar bzip2 7zip ffmpeg imagemagick
 
 # 2. Install Brum
-dpkg -i brum_1.7.0-1_amd64.deb # or dpkg -i brum_*_amd64.deb
+dpkg -i brum_1.8.6-1_amd64.deb # or dpkg -i brum_*_amd64.deb
 
 # 3. Enable and Start Systemd Service
 systemctl daemon-reload
@@ -53,9 +53,9 @@ systemctl status brum
 
 ```bash
 # 1. Download and extract release tarball
-wget https://github.com/Woofson/brum/releases/latest/download/brum-v1.7.0-linux-x86_64.tar.gz
-tar -xzf brum-v1.7.0-linux-x86_64.tar.gz
-cd brum-v1.7.0-linux-x86_64
+wget https://github.com/Woofson/brum/releases/latest/download/brum-v1.8.6-linux-x86_64.tar.gz
+tar -xzf brum-v1.8.6-linux-x86_64.tar.gz
+cd brum-v1.8.6-linux-x86_64
 
 # 2. Copy binary to system path
 install -m 755 brum /usr/bin/brum

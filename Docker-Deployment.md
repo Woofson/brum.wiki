@@ -30,11 +30,11 @@ docker run -d \
   ghcr.io/woofson/brum:latest
 ```
 
-> **Image Details**: All official Docker images (`:latest`, `:alpine`, `:v1.7.0`) are built natively on Alpine Linux 3.20 with static musl binaries.
+> **Image Details**: All official Docker images (`:latest`, `:alpine`, `:v1.8.6`) are built natively on Alpine Linux 3.20 with static musl binaries.
 
 Open `http://<SERVER_IP>:3140` in your browser:
 - **Default Username**: `admin`
-- **Default Password**: `admin123` *(Change immediately in Settings > User Profile & Security!)*
+- **Initial Password**: Dynamically generated on first container start. View it by running `docker logs brum` (or check the rolling log directory in `/data/logs/`).
 
 ---
 

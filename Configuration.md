@@ -24,7 +24,7 @@ Brum discovers its configuration in the following order of precedence:
 
 ```toml
 # ==============================================================================
-# Brum Master Configuration (v1.12.4)
+# Brum Master Configuration (v1.15.0)
 # ==============================================================================
 
 # --- Core Server Settings ---
@@ -33,7 +33,7 @@ host = "0.0.0.0"                 # "0.0.0.0" (all interfaces), "127.0.0.1" (loca
 port = 3140                      # Brum default port
 root_path = "/"                  # Root filesystem path ("/" on Linux, "C:\\" on Windows)
 upload_max_size_mb = 20480       # Max file upload size in MB (20 GB)
-enable_auth = true               # Enable authentication (automatically disabled in --standalone desktop mode)
+enable_auth = true               # Enable authentication (automatically disabled in --standalone desktop mode). Off is only allowed on 127.0.0.1 or with trusted_proxies set
 session_duration_hours = 72      # JWT session expiry duration in hours
 database_path = "brum.db"        # SQLite local database
 server_name = ""                 # Friendly node name; also matches WebSocket/CORS origins with/without http:// or https://
@@ -220,7 +220,7 @@ By setting `allow_entire_system = false`, Brum enforces strict sandboxing:
 
 Brum automatically embeds full build metadata at compile time adhering to **SemVer 2.0.0 (Section 10)**:
 * Query build details via CLI: `brum --version` or `brum.exe -v`
-  * Example output: `Brum v1.12.4 (build #419 · commit 8f42092 · 2026-09-30 14:00:00 UTC · x86_64-pc-windows-gnu)`
+  * Example output: `Brum v1.15.0 (build #419 · commit 8f42092 · 2026-09-30 14:00:00 UTC · x86_64-pc-windows-gnu)`
 * Query status and build info via REST API: `GET /api/system/status` or `GET /api/health`
 * Inspect build metadata in the UI: Open **Settings (Tab 10: About)** or the standalone **About Brum** modal to view the build number (`#419`), git commit hash, and UTC compilation timestamp.
 
@@ -256,7 +256,7 @@ Brum includes a built-in Web Configuration Editor accessible in **Settings -> Ra
 1. **One-Time Database Seeding Only**:
    The `default_admin_pass` setting is evaluated **only** on the very first startup when the SQLite database (`brum.db`) contains zero users. Once seeded, user credentials are stored as Argon2 hashes in the database. Editing `default_admin_pass` in `config.toml` afterwards has **no effect** on existing accounts. Passwords must be updated via the UI (**Settings -> Security**) or by modifying the database.
 2. **Insecure Default Guard (`"brum"` vs Custom Password)**:
-   * **If left as `"brum"` (or blank)**: Brum deliberately rejects `"brum"` as an insecure default and generates a cryptographically random 20-character password on startup. It logs the credentials to stdout and writes them to `initial_admin_credentials.txt` in the configured log directory. Logging in with `admin` / `brum` will fail.
+   * **If left as `"brum"` (or blank)**: Brum deliberately rejects `"brum"` as an insecure default and generates a cryptographically random 20-character password on startup. It prints the credentials to stdout (so `docker logs` shows them) and writes them to `initial_admin_credentials.txt` in the same folder as the database (`brum.db`). The password is never written to the log files. The note is deleted after the first admin login or password change. Logging in with `admin` / `brum` will fail.
    * **If set to a custom password before first boot**: The configured custom password is used verbatim for the initial account.
 
 ---

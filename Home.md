@@ -4,7 +4,7 @@
   <img src=\"https://raw.githubusercontent.com/Woofson/brum/main/assets/brum2.png\" alt="Brum Web & Desktop Environment" width="800" />
   <p><em>Multi-Pane Web Environment (File Commander/Manager) — By Woofson</em></p>
   <p>
-    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.12.4-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
+    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.15.0-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
     <a href="https://crates.io/crates/brum"><img src="https://img.shields.io/crates/v/brum?style=flat-square&color=f59e0b" alt="Crates.io" /></a>
     <img src="https://img.shields.io/badge/rust-2021_edition-orange?style=flat-square" alt="Rust 2021" />
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License MIT" />
@@ -64,7 +64,7 @@ cargo run --release        # Open http://localhost:3140 in your browser
 
 > [!NOTE]
 > **Administrative Credentials & Initial Setup**:
-> On first run with an uninitialized database, Brum dynamically generates a high-entropy random 20-character password for the `admin` account and outputs it to the server console (as well as `docker logs brum` or the logging directory).
+> On first run with an uninitialized database, Brum dynamically generates a high-entropy random 20-character password for the `admin` account and outputs it to the server console (as well as `docker logs brum`) and to a one-time `initial_admin_credentials.txt` next to the database.
 > - **Desktop & Standalone**: Standalone desktop mode (`brum` / `brum -s`) automatically authorizes the active local operating system user without requiring a password.
 > - **Linux Host Accounts (PAM)**: When running on Linux, any valid local system account can log in directly via PAM.
 > - **Existing Databases**: Upgrades and existing installations retain their previously configured passwords.

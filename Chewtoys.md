@@ -11,7 +11,7 @@ Brum's tools come in two kinds:
 | Sharing & backup | Sharing Center, Backup & Sync |
 | Media & documents | 3D Model Viewer (CAD Studio), PDF Studio, Notes, Media Player, Format Converter |
 | Server | Terminal, Fleet Manager |
-| Chewtoys | Tetrion (block-puzzle game) |
+| Chewtoys | Tetrion (block-puzzle game), Calculator, Colours (colour picker) |
 
 For remote storage (SFTP, SMB, NFS, WebDAV, S3, Proton Drive), see the [Remote Protocols guide](Protocols-and-VFS).
 
@@ -72,7 +72,7 @@ Every Core Function and power tool in Brum supports dual operational modes confo
 ## 7. Notes Studio
 * **Tree Hierarchy**: SQLite-backed Markdown notebook with folder trees, drag-and-drop organization, and full-text search indexing.
 * **Interactive Checklists**: Live `- [ ]` / `- [x]` interactive checklists with instant state persistence.
-* **Revision Snapshots**: Automated snapshot history in `.notedog_versions/` with side-by-side diff previews and 1-click restore.
+* **Revision Snapshots**: Automated snapshot history in `.notes_versions/` (named `.notedog_versions/` before Brum 1.17; renamed automatically) with side-by-side diff previews and 1-click restore.
 * **Templates**: Built-in templates for Project Plans, SOPs, Daily Logs, and Meeting Minutes.
 * **Encrypted Notes**: Seamless encryption and decryption support for `.md.enc` files.
 
@@ -143,6 +143,19 @@ Every Core Function and power tool in Brum supports dual operational modes confo
 * **60 FPS Arcade Engine**: HTML5 canvas rendering driven by a fixed-timestep physics loop.
 * **DAS & ARR Tuning**: Configurable Delayed Auto Shift and Auto Repeat Rate for competitive, instant piece movement.
 * **Guideline Mechanics**: 7-bag randomizer, Super Rotation System (SRS) with wall kicks, ghost piece projection, hold queue, and synchronized leaderboard.
+
+### Bundled Chewtoys
+Calculator, Colours and Tetrion ship inside Brum as ordinary Chewtoys:
+* **Installed on first start** into the Chewtoy folder (`[plugins] user_directory`), like any `.grr` package.
+* **Kept up to date**: when a newer Brum brings a newer version, the installed copy is updated on start.
+* **Uninstall freely**: an uninstalled bundled Chewtoy stays uninstalled; Brum remembers this in `.bundled.json` in the Chewtoy folder.
+* **Settings → Chewtoys → Bundled with Brum** lists each one with the bundled and installed version, and offers **Install**, **Update** or **Reinstall** and a **Download** of the `.grr` package.
+
+### Colours (Modular Chewtoy)
+* **Five colour systems**: OKLCH, HWB, HSL, HSV and RGB, each with sliders, exact number boxes and transparency. In OKLCH, slider gaps show colours a normal screen cannot display.
+* **Any colour in, every format out**: Type or paste hex, `rgb()`, `hsl()`, `hwb()`, `oklch()` or a colour name; copy HEX, RGB, HSL, HWB, OKLCH or HSV with one click.
+* **Tools**: Tints and shades, colour harmonies (complementary, analogous, triadic, split complementary, tetradic), a WCAG contrast check, saved and recently copied colours, and the current Brum theme's colours with "copy as theme variable".
+* **Eyedropper**: Pick a colour from anywhere on screen (Chrome and Edge).
 
 ---
 

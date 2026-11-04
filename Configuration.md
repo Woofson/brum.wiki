@@ -24,7 +24,7 @@ Brum discovers its configuration in the following order of precedence:
 
 ```toml
 # ==============================================================================
-# Brum Master Configuration (v1.16.0)
+# Brum Master Configuration (v1.17.0)
 # ==============================================================================
 
 # --- Core Server Settings ---
@@ -201,9 +201,11 @@ url = "http://127.0.0.1:8384"
 api_key = ""
 
 # --- Notes & Markdown Studio ---
-[notedog]
+[notes]
 notes_folder = "~/Notes"
 ```
+
+> Configs written before Brum 1.17 use `[notedog]` for this section. It is still read, so there is no need to change it.
 
 ---
 
@@ -220,7 +222,7 @@ By setting `allow_entire_system = false`, Brum enforces strict sandboxing:
 
 Brum automatically embeds full build metadata at compile time adhering to **SemVer 2.0.0 (Section 10)**:
 * Query build details via CLI: `brum --version` or `brum.exe -v`
-  * Example output: `Brum v1.16.0 (build #419 · commit 8f42092 · 2026-09-30 14:00:00 UTC · x86_64-pc-windows-gnu)`
+  * Example output: `Brum v1.17.0 (build #419 · commit 8f42092 · 2026-09-30 14:00:00 UTC · x86_64-pc-windows-gnu)`
 * Query status and build info via REST API: `GET /api/system/status` or `GET /api/health`
 * Inspect build metadata in the UI: Open **Settings (Tab 10: About)** or the standalone **About Brum** modal to view the build number (`#419`), git commit hash, and UTC compilation timestamp.
 
@@ -258,6 +260,14 @@ Brum includes a built-in Web Configuration Editor accessible in **Settings -> Ra
 2. **Insecure Default Guard (`"brum"` vs Custom Password)**:
    * **If left as `"brum"` (or blank)**: Brum deliberately rejects `"brum"` as an insecure default and generates a cryptographically random 20-character password on startup. It prints the credentials to stdout (so `docker logs` shows them) and writes them to `initial_admin_credentials.txt` in the same folder as the database (`brum.db`). The password is never written to the log files. The note is deleted after the first admin login or password change. Logging in with `admin` / `brum` will fail.
    * **If set to a custom password before first boot**: The configured custom password is used verbatim for the initial account.
+
+## Browser Login Cookie
+
+When you log in from the web page, Brum keeps the login only in a protected cookie (`HttpOnly`, `SameSite=Lax`, and `Secure` over HTTPS). Scripts on the page cannot read it, so it cannot be copied out of the browser even if something unwanted ever ran on the page.
+
+* **One cookie per Brum**: the cookie is named after the port the browser uses (for example `brum_session_3140`), so two Brums on the same computer keep separate logins.
+* **Scripts and tools are unchanged**: `POST /api/auth/login` still returns the login in its reply, and API tokens work as before with `Authorization: Bearer …`.
+* **Upgrading**: a browser that still holds a login stored by an older Brum swaps it once for the protected cookie and then forgets the old copy. Nobody has to log in again.
 
 ---
 

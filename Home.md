@@ -4,7 +4,7 @@
   <img src=\"https://raw.githubusercontent.com/Woofson/brum/main/assets/brum2.png\" alt="Brum Web & Desktop Environment" width="800" />
   <p><em>Multi-Pane Web Environment (File Commander/Manager) — By Woofson</em></p>
   <p>
-    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.17.0-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
+    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.18.0-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
     <a href="https://crates.io/crates/brum"><img src="https://img.shields.io/crates/v/brum?style=flat-square&color=f59e0b" alt="Crates.io" /></a>
     <img src="https://img.shields.io/badge/rust-2021_edition-orange?style=flat-square" alt="Rust 2021" />
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License MIT" />
@@ -78,8 +78,7 @@ Everything below ships inside the single Brum program. Tools that rely on a prog
 | Tool | What it does |
 | :--- | :--- |
 | **Search** | Find files by name, pattern or size, across folders. |
-| **Compare** | Compare two files or two folders side by side. |
-| **Duplicate Finder** | Find identical files (size, then SHA-256) and move the extras to a quarantine folder. |
+| **Compare** | Compare two folders (including subfolders) or two files side by side, copy differences across, and find duplicate files to clean up. |
 | **Batch Renamer** | Rename many files at once: find and replace, regex, numbering, upper/lower case. |
 | **Disk Usage** | See which folders and files take up the most space. |
 | **Trash** | Deleted files go to the standard Linux trash and can be restored. |
@@ -92,7 +91,7 @@ Everything below ships inside the single Brum program. Tools that rely on a prog
 | Tool | What it does |
 | :--- | :--- |
 | **Sharing** | Public links to files or folders, with optional password, expiry date and upload drop box. |
-| **Backup & Sync** | Copy or mirror folders on a schedule, sending only the changed parts of files. |
+| **Backup & Sync** | Scheduled backups of one or more folders to drives, NAS shares, SFTP, rclone remotes or other Brum machines, with old versions, preview, restore and per-file logs. |
 | **Syncthing** | See the status of Syncthing on the server and start folder rescans. |
 
 **Media & documents**

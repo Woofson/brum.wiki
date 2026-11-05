@@ -7,11 +7,11 @@ Brum's tools come in two kinds:
 
 | Area | Tools in this manual |
 | :--- | :--- |
-| Files & folders | Splitter & Combiner, Disk Usage, Batch Renamer, Hex Editor, Encrypted Vaults, Trash, Transfer hub |
+| Files & folders | Compare (folders, files, duplicates), Splitter & Combiner, Disk Usage, Batch Renamer, Hex Editor, Encrypted Vaults, Trash, Transfer hub |
 | Sharing & backup | Sharing Center, Backup & Sync |
 | Media & documents | 3D Model Viewer (CAD Studio), PDF Studio, Notes, Media Player, Format Converter |
 | Server | Terminal, Fleet Manager |
-| Chewtoys | Tetrion (block-puzzle game), Calculator, Colours (colour picker) |
+| Chewtoys | Tetrion (block-puzzle game), Calculator, Colours (colour picker); optional: Tailspin (wheel, yes/no, dice) |
 
 For remote storage (SFTP, SMB, NFS, WebDAV, S3, Proton Drive), see the [Remote Protocols guide](Protocols-and-VFS).
 
@@ -98,14 +98,55 @@ Every Core Function and power tool in Brum supports dual operational modes confo
 
 ---
 
-## 10. Delta Backup & Sync Studio
-* **4 Replication Profiles**:
-  1. `synchronize`: Bidirectional 2-way sync with newer-file conflict resolution.
-  2. `echo`: 1-way mirror making destination an exact replica (prunes destination orphans).
-  3. `contribute`: Additive replication copying additions & modifications (preserves destination orphans).
-  4. `subscribe`: Historical versioning archiving changes into timestamped `_archive/` snapshot trees.
-* **In-Place Block Delta Copy**: 64KB CRC32 chunk hashing skips unmodified blocks and patches modified byte blocks in-place directly on disk.
-* **Scheduler & Webhooks**: Interval, daily (HH:MM), and continuous real-time triggers with Discord, Slack, and generic JSON webhook alerts.
+## 10. Backup & Sync
+Open it from **Tools → Backup & Sync**. It floats like other tools and can be docked into a Panel.
+
+### My backups
+The main screen lists your backups. Each card shows what is backed up and where, a plain status line ("Up to date · backed up 10 min ago", or why the last run failed), when it runs next, and **Back up now**, **Restore** and **History**. The pencil edits a backup, pause stops its schedule, and the bin removes the backup from Brum (the backed-up files are kept).
+
+### Making a backup
+1. **What to back up**: one or more folders. With several folders, each gets its own subfolder in the backup, named after it ("Pictures", "Pictures (2)" for a second folder with the same name).
+2. **Where to keep it**: a folder on this machine, another drive, or a mounted NAS share; or a remote place (see below). The folder is created if needed.
+3. **How**:
+   * **Copy**: an exact copy. Files you delete are removed from the backup too.
+   * **Copy and keep old versions** (default): an exact copy, and replaced or deleted files are kept in a hidden `.brum-versions` folder, in dated folders, for 30 days (adjustable; 0 keeps them forever).
+   * **Keep two folders the same**: changes on either side are copied to the other, deletions too. Brum remembers the last sync, so it can tell a deleted file from a new one. A file changed on both sides keeps the newer version; the other is kept as an old version.
+   * **Keep a history in git** (a *collection*): gathers files and folders from anywhere (configs, `/etc/hosts`, KiCad projects, PDFs) into one git repository, without moving them. Every run saves a version (a commit) you can go back to. See *Git collections* below.
+4. **When**: only when you click, every few minutes, every few hours, or every day at a set time. Only changes are copied, so frequent checks are cheap. If Brum was off at the planned time, the backup runs when Brum starts. A backup never runs twice at the same time.
+
+Saving a new backup shows a **preview** first ("Will copy 1,204 new files…"), with the full list, before anything is copied.
+
+**More options**: files and folders to skip (a plain name such as `node_modules` skips anything with exactly that name, `*.tmp` uses a wildcard, `Photos/Raw` counts from the top of the backup); check every copy after writing it; update only the changed parts of large files; never remove files from the backup; how long to keep old versions and logs; a web address to notify when a backup finishes or fails; and whether Brum or rsync does the copying.
+
+### Remote places
+| Place | How to write it | Notes |
+| --- | --- | --- |
+| SFTP server (e.g. Hetzner Storage Box) | `sftp://user@server:port/folder` | Logs in with a password (kept with the backup, never shown again), a key file, the SSH agent or the keys in `~/.ssh`. Host keys are checked as set in `[storage.sftp]`. |
+| rclone remote | `rclone://remote/folder` | Any remote set up with `rclone config` by the user Brum runs as (Samba, S3, cloud drives…). Logins stay in rclone's own config. The form lists your remotes. |
+| Another Brum in the Fleet | `fleet://machine/folder` | Machines from `[[fleet.nodes]]` or saved in Fleet. The receiving Brum must be this version or newer; it writes as the user its token belongs to. The form lists your Fleet machines. |
+
+Remote places are for admins and users explicitly allowed to use them. **rsync** can do the copying for Copy backups to a folder or an SSH server; it logs in with SSH keys only.
+
+### Safety
+* Files are copied under a temporary name, checked, and only then swapped in: an interrupted run never leaves half-written files in the backup.
+* If what you back up is suddenly empty or missing (for example a NAS that is not mounted) while the backup has files, the run stops with a message instead of emptying the backup. With several folders this is checked for each one.
+
+### Git collections
+* **What to track**: files as well as folders (type a file's path, or browse for a folder). Inside the repository they keep their real paths: `home/…` for your home folder, `root/…` for everything else, so `~/.bashrc` is `home/.bashrc` and `/etc/hosts` is `root/etc/hosts`. A `brum-collection.toml` file in the repository lists what is tracked and from where.
+* **Where**: a folder on this machine; Brum makes it a git repository. Copying never touches its `.git` folder.
+* **Versions**: each run that changed something saves a version with a short note ("Updated 2, 4 KB"). Git keeps the history, so there is no `.brum-versions` folder.
+* **Pushing**: set a remote (`git@github.com:you/dotfiles.git`, `ssh://…`, `https://…`, or a folder on this machine) and press **Push** on the card, or tick **Push after every saved version**. It logs in with the SSH keys or saved git login of the user Brum runs as. Other kinds of remote addresses are refused.
+* **Before it goes anywhere**: the preview flags files that look like passwords or keys (`id_rsa`, `.env`, `*.key`, …) when the collection is pushed, and files over 50 MB, since every version of them stays in the repository.
+* **Restore**: pick a saved version; the files come back exactly as they were then, into a separate folder or, after confirming, their original places.
+
+### Restore
+Choose **Latest backup** or a dated set of old versions, tick files or folders (nothing ticked restores everything), and where to put them:
+* **A new, separate folder** (default), next to the original, with the date in its name. Nothing existing is touched.
+* **Another folder** of your choice.
+* **The original folder**: Brum first says how many files would be replaced and asks you to confirm. Files that are already exactly as in the backup are skipped.
+
+### History and logs
+Every backup and restore is listed with a one-line result. Open one to see every file that was copied, updated, removed, kept as an old version, skipped or failed (with the reason), filter to **Problems only**, or **Download log** as a text file. Logs are kept for 90 days by default.
 
 ---
 
@@ -157,6 +198,15 @@ Calculator, Colours and Tetrion ship inside Brum as ordinary Chewtoys:
 * **Tools**: Tints and shades, colour harmonies (complementary, analogous, triadic, split complementary, tetradic), a WCAG contrast check, saved and recently copied colours, and the current Brum theme's colours with "copy as theme variable".
 * **Eyedropper**: Pick a colour from anywhere on screen (Chrome and Edge).
 
+### Tailspin (Optional Chewtoy)
+Tailspin is maintained with Brum but not built in. Install `plugins/tailspin.grr` from the [Brum repository](https://github.com/Woofson/brum/tree/main/plugins) through **Settings → Chewtoys → Install**.
+* **Wheel**: Type or paste entries, one per line (up to 500), and spin. Keep several named lists; optionally remove the winner after each spin to draw names until the list is empty. The result is shown as one plain line.
+* **Yes / No**: One button, one answer.
+* **Dice**: One die: tap it or press Roll for a short tumble and the result. D&D: d4, d6, d8, d10, d12, d20 and d100, rolls like `2d6+3` or `1d8+1d6+2` (up to 100 dice), and d20 with advantage or disadvantage. Yatzy: five dice, click to hold, three rolls per turn.
+* **Fair results**: Every spin, answer and roll uses the browser's secure random generator.
+* **Quiet by default**: Sound is off until you turn it on. With "reduce motion" set on your computer, the wheel stops at once instead of spinning.
+* **Keys**: Space or Enter spins, asks or rolls on the open tab.
+
 ---
 
 ## 16. XDG Trash Suite & File Restoration
@@ -189,3 +239,20 @@ Calculator, Colours and Tetrion ship inside Brum as ordinary Chewtoys:
 * **Node-Aware Places & Breadcrumbs**: Seamlessly switch active panel context to remote nodes; Places drawer automatically loads remote node bookmarks and favorites.
 * **Live Health & Version Drift Diagnostics**: Instant connection testing reporting real-time ping latency, remote OS/architecture, build number (`#<N>`), git commit, and UTC compile timestamp to quickly pinpoint outdated nodes across your fleet.
 
+---
+
+## 19. Compare (two folders, two files, duplicates)
+Open it with <kbd>F9</kbd> / <kbd>Ctrl+D</kbd> or **Tools → Compare**; **Find Duplicates** in the Tools menu opens it on Duplicates. It floats like other tools and can be docked into a Panel. At the top, choose what to compare:
+
+### Two folders
+* The two folders open in your panels are filled in; change either one, browse for another, or swap them. **Use my panels** fills them in again.
+* **Compare** looks at sizes and dates, including subfolders (untick **Include subfolders** for just the top level). **Compare contents** also compares every file's contents with checksums: slower, but certain.
+* A one-line summary ("12 differ, 5 only on the left, 2 only on the right, 312 the same") sits above the list. A folder that exists on both sides counts as different when anything inside it differs.
+* Filter the list (Modified, Left only, Right only, Identical), search it, and sort it. Each row can open a side-by-side view or be copied across.
+* **Copy across**: **Left to right**, **Right to left** or **Both ways** copies files that are missing or newer on the other side into the same subfolders. Brum says how many files it will copy and asks first; nothing is deleted.
+
+### Two files
+Choose two files, or press **Use selected files** (one file selected in each panel, or two in one panel). Text files are shown side by side or inline with the changes marked; images are shown next to each other or with a slider. <kbd>F9</kbd> with one file selected in each panel opens this view directly.
+
+### Duplicates
+Choose a folder, the smallest size to look at and a file type, then **Find Duplicates**. Files are compared by their contents (size first, then a quick fingerprint, then SHA-256), so names do not matter. Pick which copies to remove by hand or with **Keep Newest**, **Keep Oldest** or **Keep Shortest Path**, then **Clean Selected**: files go to the trash by default, and Brum asks before anything happens.

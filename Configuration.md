@@ -24,7 +24,7 @@ Brum discovers its configuration in the following order of precedence:
 
 ```toml
 # ==============================================================================
-# Brum Master Configuration (v1.18.0)
+# Brum Master Configuration (v1.19.0)
 # ==============================================================================
 
 # --- Core Server Settings ---
@@ -203,6 +203,11 @@ api_key = ""
 # --- Notes & Markdown Studio ---
 [notes]
 notes_folder = "~/Notes"
+
+# --- Proton Drive (see proton-drive.md) ---
+[proton]
+allow_download = true   # admins may install Proton's official program from proton.me
+cli_path = ""           # a program to use instead of searching for one
 ```
 
 > Configs written before Brum 1.17 use `[notedog]` for this section. It is still read, so there is no need to change it.
@@ -222,7 +227,7 @@ By setting `allow_entire_system = false`, Brum enforces strict sandboxing:
 
 Brum automatically embeds full build metadata at compile time adhering to **SemVer 2.0.0 (Section 10)**:
 * Query build details via CLI: `brum --version` or `brum.exe -v`
-  * Example output: `Brum v1.18.0 (build #419 · commit 8f42092 · 2026-09-30 14:00:00 UTC · x86_64-pc-windows-gnu)`
+  * Example output: `Brum v1.19.0 (build #419 · commit 8f42092 · 2026-09-30 14:00:00 UTC · x86_64-pc-windows-gnu)`
 * Query status and build info via REST API: `GET /api/system/status` or `GET /api/health`
 * Inspect build metadata in the UI: Open **Settings (Tab 10: About)** or the standalone **About Brum** modal to view the build number (`#419`), git commit hash, and UTC compilation timestamp.
 

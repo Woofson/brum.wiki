@@ -187,7 +187,7 @@ Every backup and restore is listed with a one-line result. Open one to see every
 * **Guideline Mechanics**: 7-bag randomizer, Super Rotation System (SRS) with wall kicks, ghost piece projection, hold queue, and synchronized leaderboard.
 
 ### Bundled Chewtoys
-Calculator, Colours, Subnet Calculator, Workbench and Tetrion ship inside Brum as ordinary Chewtoys:
+Calculator, Colours, Cron Builder, Subnet Calculator, Timestamp Converter, Workbench and Tetrion ship inside Brum as ordinary Chewtoys:
 * **Installed on first start** into the Chewtoy folder (`[plugins] user_directory`), like any `.grr` package.
 * **Kept up to date**: when a newer Brum brings a newer version, the installed copy is updated on start.
 * **Uninstall freely**: an uninstalled bundled Chewtoy stays uninstalled; Brum remembers this in `.bundled.json` in the Chewtoy folder.
@@ -199,12 +199,25 @@ Calculator, Colours, Subnet Calculator, Workbench and Tetrion ship inside Brum a
 * **Tools**: Tints and shades, colour harmonies (complementary, analogous, triadic, split complementary, tetradic), a WCAG contrast check, saved and recently copied colours, and the current Brum theme's colours with "copy as theme variable".
 * **Eyedropper**: Pick a colour from anywhere on screen (Chrome and Edge).
 
+### Cron Builder (Modular Chewtoy)
+* **Build**: Choose in plain words: every few minutes or hours (optionally only between two hours, or only on weekdays), every day, weekdays, chosen days of the week, a date each month (or the last day), a weekday each month (first Monday, last Friday…) or once a year. Ready-made schedules are one click away.
+* **Read**: Paste a cron line (5 parts, or 6 with seconds first, or a shortcut like `@daily`; a command after the schedule is left out) and get it in plain words, part by part, with mistakes explained (out-of-range values, Quartz-only `L`, `W` and `#`, wrong number of parts).
+* **For both**: The next five run times (your zone or UTC, skipping times lost when clocks go forward), the 6-part form with seconds, the matching shortcut, a crontab line to copy, and the systemd timer form (`OnCalendar=`).
+* **Honest about cron's limits**: When both day of month and weekday are set, cron runs on days matching *either*; this is pointed out and the systemd form gets two lines. "Last day of the month" and "first Monday" cannot be written as one cron line, so the usual crontab line with a date check is given, and the systemd form, which handles them directly.
+* Click any result to copy it. Times follow **Region & Formats**.
+
 ### Subnet Calculator (Modular Chewtoy)
 * **IPv4**: Type `192.168.1.10/24` or an address with a netmask (`10.0.0.1 255.255.0.0`): network, netmask, wildcard mask, broadcast, first and last usable address, host counts, the address type (private, CGNAT/Tailscale, link-local, public…) and a binary view of network and host bits. `/31` and `/32` are handled as point-to-point and single-host networks. Check whether another address is inside the network.
 * **Split & combine**: Split a network into a number of parts, into networks of a given prefix, or into networks with room for a number of hosts. Combine a list of networks into the fewest networks with exactly the same addresses, and see the single network covering them all.
 * **IPv6**: Network, first and last address, number of /64 networks, short and full notation, address type and the reverse DNS (`ip6.arpa`) zone.
 * **Reference**: The special IPv4 and IPv6 ranges with what they are for; click one to open it in the calculator.
 * Click any result to copy it. Recent entries are remembered, and numbers follow **Region & Formats**.
+
+### Timestamp Converter (Modular Chewtoy)
+* **Convert**: Paste Unix time (seconds, milliseconds, microseconds or nanoseconds, guessed from the number of digits or chosen), an ISO 8601 / RFC 3339 or RFC 2822 date, or a whole log line (web server, system log, Brum's own log): the date is found and shown as your time, UTC, all Unix forms, ISO 8601, RFC 2822, HTTP date and web server log format, with how long ago it was, the ISO week and the day of the year. Dates without a time zone are read as your time, or as a zone you pick ("what is 15:00 in New York for me?").
+* **Time zones**: The same moment side by side in your favourite zones, with the difference from you and "yesterday"/"tomorrow" where the date differs. Add zones by city or name (Tokyo, America/New_York).
+* **Durations**: The time between two moments, in days, hours and minutes, in calendar terms and as totals; add or subtract a period (`90d`, `2h 30m`, `1 year 2 months`, `P1DT12H`). Days and months follow the calendar, so adding one day across a clock change keeps the same clock time.
+* A live clock with the current Unix time sits at the top. Click any result to copy it. Recent entries are remembered, and dates and times follow **Region & Formats**.
 
 ### Workbench (Modular Chewtoy)
 The conversions and calculators you would otherwise search the web for in the garage or workshop. Works offline. Type in the search box ("awg", "m6", "1/4-20", "psi", "ohm") and press <kbd>Enter</kbd> to jump straight to a tool; a thread or wire size opens its row. Pin tools with ☆ to keep them at the top. Click any result to copy it. Inputs are remembered per tool, and numbers and metric/imperial defaults follow **Region & Formats**.

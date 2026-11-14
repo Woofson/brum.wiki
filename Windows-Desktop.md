@@ -39,14 +39,14 @@ scoop install brum
 ```
 
 ### C. Inno Setup Windows Installer (`.exe`)
-1. Download `Brum-Setup-v1.21.0.exe` from [GitHub Releases](https://github.com/Woofson/brum/releases).
+1. Download `Brum-Setup-v1.22.0.exe` from [GitHub Releases](https://github.com/Woofson/brum/releases).
 2. Choose between **Desktop Mode** (browser / shortcut integration) or **Background Windows Service (SCM)** mode.
 3. Automatically sets up Start Menu items, Desktop shortcuts, Context Menu integrations, and `%PROGRAMDATA%\Brum\` configuration roots.
 
 ### D. Zero-Install Standalone Portable ZIP
-1. Download `brum-v1.21.0-windows-x86_64.zip` from [GitHub Releases](https://github.com/Woofson/brum/releases).
+1. Download `brum-v1.22.0-windows-x86_64.zip` from [GitHub Releases](https://github.com/Woofson/brum/releases).
 2. Extract anywhere (e.g. `C:\Tools\Brum` or a USB drive).
-3. Run `brum.exe -s` (Desktop mode) or `brum.exe` — includes bundled `./themes/` folder and `config.toml`. Settings and database are saved portably in the local folder or `%APPDATA%\Brum\`.
+3. Run `brum.exe -s` (Desktop mode) or `brum.exe` — includes bundled `./themes/` folder and `config.toml`. The database and its key are saved next to `brum.exe`, so the whole folder can move.
 
 ---
 
@@ -74,7 +74,7 @@ brum.exe --uninstall-service
 
 ### Windows Service Logging & Configuration:
 * **Service Config**: `config.toml` in the install folder (e.g. `C:\Program Files\Brum\config.toml`). See [Which config.toml is used](#which-configtoml-is-used).
-* **Database & Auth**: `%PROGRAMDATA%\Brum\brum.db`. This shared data folder is open only to the service and administrators.
+* **Database & Auth**: `%PROGRAMDATA%\Brum\brum.db`. This shared data folder is open only to the service and administrators. Versions before 1.21.1 kept the service's database in the install folder; Brum moves it here, with its key file, first-login note and Proton files, on the first start as the service or administrator.
 * **Desktop mode** started by a user without administrator rights keeps its own data in that user's `%APPDATA%\Brum\` instead.
 * **Event Logging**: SCM lifecycle events and errors are recorded directly in the Windows Application Event Log (`eventvwr.msc`).
 
@@ -96,7 +96,7 @@ brum.exe --uninstall-service
 * To choose your own first password on a fresh install: stop Brum, delete `C:\ProgramData\Brum\brum.db` (and `brum.db-shm` / `brum.db-wal` if present), set `default_admin_pass`, and start Brum again. This removes all Brum users and settings, so only do it on a fresh install.
 
 ### Lost the admin password
-Run this on the Brum machine, in PowerShell or CMD **opened as administrator** (otherwise it resets the personal desktop-mode data of your own account instead of the service's). Adjust the folder if Brum is installed elsewhere:
+Run this on the Brum machine, in PowerShell or CMD **opened as administrator**. It finds the service's database from any folder. Without administrator rights it uses your own desktop-mode data instead, and says so. Adjust the path if Brum is installed elsewhere:
 ```powershell
 & "C:\Program Files\Brum\brum.exe" reset-admin-password
 ```
@@ -124,7 +124,35 @@ With `mode = "mixed"` (the default), Windows accounts can log in with their Wind
 
 ---
 
-## 5. Windows Explorer Context Menu Integration
+## 5. Tray Icon
+
+The Brum icon in the notification area (by the clock) shows whether Brum is running and opens it quickly.
+
+* **Left-click** opens Brum in your browser. If nothing is running and there is no service, it starts desktop mode.
+* **Hover** shows the version and address, or why Brum is not reachable.
+* **Right-click** opens the menu:
+  * Open Brum, Open as app window (Microsoft Edge without browser bars), Copy address
+  * Open logs folder, Open data folder
+  * Start / Stop / Restart service, when the service is installed (Windows asks for administrator approval)
+  * Quit tray icon
+
+It shows your own desktop mode when that is running, otherwise the Windows service.
+
+### Starting it
+* The installer can start it at sign-in. This is on by default for desktop installs; on an all-users install it applies to every user.
+* By hand (with the installer, use the full path, e.g. `& "C:\Program Files\Brum\brum.exe" tray`):
+  ```powershell
+  brum tray                          # start it now
+  brum tray install                  # start it at sign-in for you
+  brum tray install --all-users      # for every user (terminal opened as administrator)
+  brum tray uninstall [--all-users]  # stop starting it at sign-in
+  ```
+* `brum --minimized` starts desktop mode without opening the browser, with the tray icon. Its menu then says **Quit Brum**, which ends desktop mode.
+* `enable_tray = false` in the `[desktop]` section of `config.toml` switches the tray icon off.
+
+---
+
+## 6. Windows Explorer Context Menu Integration
 
 Add **"Open in Brum"** to the Windows Explorer right-click context menu for any directory, drive, or folder background:
 
@@ -142,7 +170,7 @@ reg import packaging\windows\unregister-context-menu.reg
 
 ---
 
-## 6. Windows Filesystem Features
+## 7. Windows Filesystem Features
 
 - **Native Windows SAM Authentication (`LogonUserW`)**: Authenticate directly with local Windows accounts or domain credentials against the Windows Security Account Manager (SAM) with automatic `%USERPROFILE%` home directory mapping and Admin group detection.
 - **Drive Letter Navigation**: Switch seamlessly across `C:\`, `D:\`, `E:\`, `Z:\` in breadcrumbs and the quick jump menu.
@@ -154,7 +182,7 @@ reg import packaging\windows\unregister-context-menu.reg
 
 ---
 
-## 7. Windows PE Metadata & Build Inspection
+## 8. Windows PE Metadata & Build Inspection
 
 Windows executable (`brum.exe`) automatically embeds PE Version Resources:
 * **File Version**: Formatted as `MAJOR.MINOR.PATCH.BUILD` (e.g. `1.8.8.419`).
@@ -163,7 +191,7 @@ Windows executable (`brum.exe`) automatically embeds PE Version Resources:
 
 ---
 
-## 8. Multimedia & Transcoding Dependencies (Format Converter)
+## 9. Multimedia & Transcoding Dependencies (Format Converter)
 
 Brum runs completely standalone out-of-the-box with zero mandatory runtime dependencies for file browsing, terminals, and encrypted vaults.
 
@@ -195,7 +223,7 @@ If installing manually without a package manager:
 
 ---
 
-## 9. Building from Source on Windows
+## 10. Building from Source on Windows
 
 ### Prerequisites
 - [Rust & Cargo](https://rustup.rs/) (`stable-x86_64-pc-windows-msvc` or cross-compile with `x86_64-pc-windows-gnu`)
@@ -213,8 +241,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
 Build outputs are placed in `dist\windows\`:
-- `dist\windows\brum-v1.21.0-windows-x86_64.zip` (Portable Distribution)
-- `dist\windows\Brum-Setup-v1.21.0.exe` (Inno Setup Installer)
+- `dist\windows\brum-v1.22.0-windows-x86_64.zip` (Portable Distribution)
+- `dist\windows\Brum-Setup-v1.22.0.exe` (Inno Setup Installer)
 - `dist\windows\SHA256SUMS.txt` (Integrity Hashes)
 
 ---

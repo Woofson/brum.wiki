@@ -39,12 +39,12 @@ scoop install brum
 ```
 
 ### C. Inno Setup Windows Installer (`.exe`)
-1. Download `Brum-Setup-v1.22.0.exe` from [GitHub Releases](https://github.com/Woofson/brum/releases).
+1. Download `Brum-Setup-v1.23.0.exe` from [GitHub Releases](https://github.com/Woofson/brum/releases).
 2. Choose between **Desktop Mode** (browser / shortcut integration) or **Background Windows Service (SCM)** mode.
 3. Automatically sets up Start Menu items, Desktop shortcuts, Context Menu integrations, and `%PROGRAMDATA%\Brum\` configuration roots.
 
 ### D. Zero-Install Standalone Portable ZIP
-1. Download `brum-v1.22.0-windows-x86_64.zip` from [GitHub Releases](https://github.com/Woofson/brum/releases).
+1. Download `brum-v1.23.0-windows-x86_64.zip` from [GitHub Releases](https://github.com/Woofson/brum/releases).
 2. Extract anywhere (e.g. `C:\Tools\Brum` or a USB drive).
 3. Run `brum.exe -s` (Desktop mode) or `brum.exe` — includes bundled `./themes/` folder and `config.toml`. The database and its key are saved next to `brum.exe`, so the whole folder can move.
 
@@ -87,7 +87,7 @@ brum.exe --uninstall-service
 * On the very first start, Brum makes up a random password. It is shown once in the console window (a background service has none) and saved to a note next to the database:
   `C:\ProgramData\Brum\initial_admin_credentials.txt`
 * While that note exists, the login page shows where it is. The page never shows the password itself.
-* The note stays until the `admin` password is changed in **Settings -> Security**. Logging in, including with a Windows administrator account, does not remove it.
+* The note stays until the `admin` password is changed (avatar menu → **User Profile & Account Settings**). Logging in, including with a Windows administrator account, does not remove it.
 * While the note exists, each start also writes its location to the log.
 
 ### Setting your own password in config.toml
@@ -241,8 +241,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
 Build outputs are placed in `dist\windows\`:
-- `dist\windows\brum-v1.22.0-windows-x86_64.zip` (Portable Distribution)
-- `dist\windows\Brum-Setup-v1.22.0.exe` (Inno Setup Installer)
+- `dist\windows\brum-v1.23.0-windows-x86_64.zip` (Portable Distribution)
+- `dist\windows\Brum-Setup-v1.23.0.exe` (Inno Setup Installer)
 - `dist\windows\SHA256SUMS.txt` (Integrity Hashes)
 
 ---

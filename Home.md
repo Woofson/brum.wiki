@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/showcase-hero.webp" alt="Brum with three panels on three machines: photos on this computer, the same folder on the NAS, and films on the media PC" width="800" />
   <p><em>All your machines, disks and cloud storage in one file manager — By Woofson</em></p>
   <p>
-    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.23.1-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
+    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.24.0-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
     <a href="https://crates.io/crates/brum"><img src="https://img.shields.io/crates/v/brum?style=flat-square&color=f59e0b" alt="Crates.io" /></a>
     <img src="https://img.shields.io/badge/rust-2021_edition-orange?style=flat-square" alt="Rust 2021" />
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License MIT" />
@@ -122,7 +122,7 @@ cargo run --release        # Open http://localhost:3140 in your browser
 
 A main Brum (the one you open in the browser) and two more machines, for example a NAS and a media PC:
 
-1. **Install Brum on all three** (any of the ways above). On the two extra machines, let Brum listen on the network: `host = "0.0.0.0"` under `[server]` in `config.toml` (or the machine's overlay address, such as its Tailscale or NetBird IP), then restart it.
+1. **Install Brum on all three** (any of the ways above). Brum listens on the network by default; if you changed that, set **Can be opened from** back to **Every network this machine is on** in **Admin Control Panel → Server Settings** (or the machine's overlay address, such as its Tailscale or NetBird IP), then restart it.
 2. **Make a code on the main Brum**: sign in as admin, click the machine name at the top left (**Fleet Control**) → **Manage Fleet** → **Add machine**. Brum shows a code such as `9WBN-C4C7` that works once, for ten minutes, together with the command to run.
 3. **Join from the NAS**: run `sudo brum join http://main-brum:3140 9WBN-C4C7 --name nas` and restart Brum there. Or open Brum on the NAS and use **Manage Fleet** → **Join a Fleet**, which restarts by itself.
 4. **Repeat for the media PC** with a new code.
@@ -189,7 +189,7 @@ All operational runbooks, platform guides, and security manuals are available on
 * [**Several machines (Fleet)**](Several-Machines-Fleet) — Setting up a main Brum and more machines, pairing codes, copies, compare and sync, All machines, folder rules, activity log.
 * [**Power Tools & Chewtoys Manual**](Chewtoys) — 3D CAD Studio, Splitter & Combiner, PDF Studio, Sharing Center, Disk Usage, Notes, Media Player, Terminal, Vaults.
 * [**Keyboard Shortcuts & Navigation**](Keyboard-Shortcuts) — Orthodox <kbd>F1</kbd>–<kbd>F10</kbd> keys, media player keys, touch gestures.
-* [**Configuration Guide (`config.toml`)**](Configuration) — Master config options, storage roots, sandboxing.
+* [**Settings and Configuration**](Configuration) — Server Settings, what stays in `config.toml`, and every setting with its default.
 * [**Remote Protocols & VFS Guide**](Protocols-and-VFS) — SFTP, SMB, NFS, WebDAV, S3, Proton Drive, Hetzner.
 * [**Transparent Encrypted Vaults Guide**](Encrypted-Vaults) — Argon2id + AES-256-GCM in-memory containers.
 * [**Advanced Sharing & Client Portals**](Advanced-Sharing-and-Client-Portals) — Public links, granular ACLs, dynamic watermarking, upload dropzones.

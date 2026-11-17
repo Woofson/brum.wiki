@@ -22,6 +22,10 @@ Inside your Debian / Ubuntu LXC container terminal, run:
 curl -fsSL https://raw.githubusercontent.com/Woofson/brum/main/scripts/lxc-install.sh | bash
 ```
 
+The script downloads the latest release (x86_64), checks it against the release's checksum file and installs it. You can also run `./install.sh` from the unpacked release archive.
+
+Running it again upgrades Brum to the latest release and restarts it. Your `/etc/brum/config.toml` is kept; if the shipped one has changed, it is put beside yours as `config.toml.new` for you to compare.
+
 Once installed, Brum is running and enabled on boot:
 - **URL**: `http://<CONTAINER_IP>:3140`
 - **Initial Credentials**: Username `admin`. The dynamic initial password is printed during install and logged in `journalctl -u brum` (or log in directly using your Linux container root/system user via PAM).
@@ -37,7 +41,7 @@ If you built or downloaded the `.deb` release package:
 apt-get update && apt-get install -y ca-certificates tar bzip2 7zip ffmpeg imagemagick
 
 # 2. Install Brum
-dpkg -i brum_1.24.1-1_amd64.deb # or dpkg -i brum_*_amd64.deb
+dpkg -i brum_1.25.0-1_amd64.deb # or dpkg -i brum_*_amd64.deb
 
 # 3. Enable and Start Systemd Service
 systemctl daemon-reload
@@ -53,9 +57,9 @@ systemctl status brum
 
 ```bash
 # 1. Download and extract release tarball
-wget https://github.com/Woofson/brum/releases/latest/download/brum-v1.24.1-linux-x86_64.tar.gz
-tar -xzf brum-v1.24.1-linux-x86_64.tar.gz
-cd brum-v1.24.1-linux-x86_64
+wget https://github.com/Woofson/brum/releases/latest/download/brum-v1.25.0-linux-x86_64.tar.gz
+tar -xzf brum-v1.25.0-linux-x86_64.tar.gz
+cd brum-v1.25.0-linux-x86_64
 
 # 2. Copy binary to system path
 install -m 755 brum /usr/bin/brum
@@ -179,7 +183,7 @@ files.lan.local {
 ## Multi-User Management in LXC
 
 ### Linux System Users (PAM Mode)
-When **Accounts that can sign in** includes this computer's accounts (the default; **Server Settings → Who can log in?**), any Linux user created in the container can log in directly:
+When **Accounts that can sign in** includes this computer's accounts (the default; **Server Settings → Sign-in**), any Linux user created in the container can log in directly:
 
 ```bash
 # Add Linux system user
@@ -200,6 +204,8 @@ You can also manage independent web users directly from the **Settings (`F10`) �
 | **`systemctl restart brum`** | Restart Brum daemon |
 | **`systemctl stop brum`** | Stop the daemon |
 | **`journalctl -u brum -f`** | Follow live application logs |
+
+`sudo` does not work in Brum's terminal under the service, on purpose. To allow it in your container, see [Admin Rights in the Terminal](Configuration#admin-rights-in-the-terminal-linux).
 
 ### Upgrading to New Version
 ```bash

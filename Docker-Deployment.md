@@ -32,7 +32,7 @@ docker run -d \
   ghcr.io/woofson/brum:latest
 ```
 
-> **Image Details**: All official Docker images (`:latest`, `:alpine`, `:v1.24.1`) are built natively on Alpine Linux 3.20 with static musl binaries.
+> **Image Details**: All official Docker images (`:latest`, `:alpine`, `:v1.25.0`) are built natively on Alpine Linux 3.20 with static musl binaries.
 
 Open `http://<SERVER_IP>:3140` in your browser:
 - **Default Username**: `admin`
@@ -126,6 +126,8 @@ The host's own files, programs and services are not visible from there. To work 
 ```bash
 ssh you@192.168.1.10          # the host's address on your network
 ```
+
+The image has no `sudo`, and `no-new-privileges` keeps programs in the container from gaining more rights. For admin work, SSH to the host as above.
 
 ### SSH keys that survive updates
 

@@ -39,12 +39,12 @@ scoop install brum
 ```
 
 ### C. Inno Setup Windows Installer (`.exe`)
-1. Download `Brum-Setup-v1.24.1.exe` from [GitHub Releases](https://github.com/Woofson/brum/releases).
+1. Download `Brum-Setup-v1.25.0.exe` from [GitHub Releases](https://github.com/Woofson/brum/releases).
 2. Choose between **Desktop Mode** (browser / shortcut integration) or **Background Windows Service (SCM)** mode.
 3. Automatically sets up Start Menu items, Desktop shortcuts, Context Menu integrations, and `%PROGRAMDATA%\Brum\` configuration roots.
 
 ### D. Zero-Install Standalone Portable ZIP
-1. Download `brum-v1.24.1-windows-x86_64.zip` from [GitHub Releases](https://github.com/Woofson/brum/releases).
+1. Download `brum-v1.25.0-windows-x86_64.zip` from [GitHub Releases](https://github.com/Woofson/brum/releases).
 2. Extract anywhere (e.g. `C:\Tools\Brum` or a USB drive).
 3. Run `brum.exe -s` (Desktop mode) or `brum.exe` — includes bundled `./themes/` folder and `config.toml`. The database and its key are saved next to `brum.exe`, so the whole folder can move.
 
@@ -150,7 +150,7 @@ It shows your own desktop mode when that is running, otherwise the Windows servi
   brum tray uninstall [--all-users]  # stop starting it at sign-in
   ```
 * `brum --minimized` starts desktop mode without opening the browser, with the tray icon. Its menu then says **Quit Brum**, which ends desktop mode.
-* **Icon next to the clock** in **Server Settings → What everyone sees first** switches the tray icon off (or `enable_tray = false` under `[desktop]` in `config.toml`).
+* **Icon next to the clock** in **Server Settings → Defaults for New Users** switches the tray icon off (or `enable_tray = false` under `[desktop]` in `config.toml`).
 
 ---
 
@@ -243,8 +243,8 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
 Build outputs are placed in `dist\windows\`:
-- `dist\windows\brum-v1.24.1-windows-x86_64.zip` (Portable Distribution)
-- `dist\windows\Brum-Setup-v1.24.1.exe` (Inno Setup Installer)
+- `dist\windows\brum-v1.25.0-windows-x86_64.zip` (Portable Distribution)
+- `dist\windows\Brum-Setup-v1.25.0.exe` (Inno Setup Installer)
 - `dist\windows\SHA256SUMS.txt` (Integrity Hashes)
 
 ---

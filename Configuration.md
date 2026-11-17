@@ -28,7 +28,7 @@ So a setting written in `config.toml` always wins over Server Settings, and the 
 
 Open the **Admin Control Panel** (avatar menu) → **Server Settings**.
 
-* **Groups**: the settings are grouped by question: *Who can reach this Brum?*, *Who can log in?*, *Single sign-on*, *Which folders can people see?*, *Safety*, *Several machines*, *Terminal*, *Chewtoys*, *What everyone sees first*, *Other services* and *Logs and records*. Every setting says what it does. **Find a setting…** searches all of them.
+* **Groups**: the settings are grouped as *Network & Access*, *Sign-in*, *Single Sign-On*, *Folders*, *Fleet*, *Terminal*, *Chewtoys*, *Defaults for New Users*, *Other Services* and *Logs & Records*. Every setting says what it does. **Find a setting…** searches all of them.
 * **Changing**: switches, choices in words, a folder picker for folders, and a list editor for shared folders. Changes collect in a bar at the bottom with **Undo** and **Save**. Values are checked before anything is saved: a folder that does not exist, a port that cannot work or a badly written address is refused with a plain message, and nothing is saved.
 * **When changes apply**: when Brum restarts. Saved changes are marked **After restart**, and **Restart Brum now** restarts it from the page (copies and other tasks in progress are interrupted).
 * **Badges**:
@@ -59,7 +59,7 @@ Some settings cannot be changed in the page, on purpose:
 | `[server]` `jwt_secret`, `jwt_secret_file` | The shared Fleet signing key; kept out of the database |
 | `[server]` `enable_auth` | Switching logins off from a web page is too easy to do by mistake |
 | `[auth]` `default_admin_user`, `default_admin_pass` | They only matter the very first time Brum starts |
-| `[terminal]` `default_shell`, `user_shells`; `[proton]` `cli_path` | They name programs to run |
+| `[terminal]` `default_shell`, `user_shells`; `[proton]` `cli_path`; `[rclone]` `cli_path` | They name programs to run |
 | `[plugins]` `directory`, `user_directory` | They decide where Chewtoys are loaded from |
 | `[logging]` `directory` | Brum needs it before it starts |
 
@@ -127,7 +127,7 @@ Any setting from the tables below can be added, with the name in the *In config.
 
 ### Editing the File in Brum
 
-**Admin → Server config.toml** shows the file in an editor. Passwords and keys (`jwt_secret`, `default_admin_pass`, `client_secret`, …) are shown as `********`; leaving `********` in place keeps the stored value when you save. Brum checks the file before saving, repairs Windows paths written with single backslashes, and reminds you that most changes take effect after a restart. `allow_web_config_edit = false` makes it read-only.
+**Admin → config.toml (Advanced)** shows the file in an editor. Passwords and keys (`jwt_secret`, `default_admin_pass`, `client_secret`, …) are shown as `********`; leaving `********` in place keeps the stored value when you save. Brum checks the file before saving, repairs Windows paths written with single backslashes, and reminds you that most changes take effect after a restart. `allow_web_config_edit = false` makes it read-only.
 
 ---
 
@@ -135,7 +135,7 @@ Any setting from the tables below can be added, with the name in the *In config.
 
 Each setting as it is called in Server Settings, its name in `config.toml`, and Brum's default.
 
-### Who can reach this Brum?
+### Network & Access
 
 | Setting | In config.toml | Default |
 | :--- | :--- | :--- |
@@ -147,7 +147,7 @@ Each setting as it is called in Server Settings, its name in `config.toml`, and 
 | Extra web addresses Brum is opened at | `[server]` `allowed_origins` | none |
 | Reverse proxies to trust | `[server]` `trusted_proxies` | none |
 
-### Who can log in?
+### Sign-in
 
 | Setting | In config.toml | Default |
 | :--- | :--- | :--- |
@@ -173,7 +173,7 @@ Each setting as it is called in Server Settings, its name in `config.toml`, and 
 | Only allow single sign-on | `[auth.oidc]` `force_sso_only` | off |
 | Icon on the button | `[auth.oidc]` `button_icon` | `shield-check` |
 
-### Which folders can people see?
+### Folders
 
 | Setting | In config.toml | Default |
 | :--- | :--- | :--- |
@@ -188,6 +188,8 @@ Each setting as it is called in Server Settings, its name in `config.toml`, and 
 
 ### Safety
 
+The safety settings for everyone are on their own page, **Admin Control Panel → Security & Safety**, next to auto-lock. They are saved the same way as the other Server Settings.
+
 | Setting | In config.toml | Default |
 | :--- | :--- | :--- |
 | Deleted files go to the bin | `[paranoid]` `trash_enabled` | on |
@@ -201,7 +203,7 @@ Each setting as it is called in Server Settings, its name in `config.toml`, and 
 | Use Windows' own bin and copying | `[paranoid]` `windows_native_file_ops` | on |
 | Say which program is using a file | `[paranoid]` `detect_locking_processes` | on |
 
-### Several machines
+### Fleet
 
 | Setting | In config.toml | Default |
 | :--- | :--- | :--- |
@@ -217,6 +219,8 @@ Each setting as it is called in Server Settings, its name in `config.toml`, and 
 | Brum accounts may use it too | `[terminal]` `allow_virtual_users` | off |
 | Run as the signed-in person | `[terminal]` `drop_privileges` | on |
 
+On Linux, `sudo` does not work in the terminal of the Brum service, on purpose. See [Admin Rights in the Terminal](#admin-rights-in-the-terminal-linux) for how to allow it.
+
 ### Chewtoys
 
 | Setting | In config.toml | Default |
@@ -227,7 +231,7 @@ Each setting as it is called in Server Settings, its name in `config.toml`, and 
 | Allowed Chewtoys | `[plugins]` `global_whitelist` | `*` |
 | Blocked Chewtoys | `[plugins]` `global_blacklist` | none |
 
-### What everyone sees first
+### Defaults for New Users
 
 | Setting | In config.toml | Default |
 | :--- | :--- | :--- |
@@ -247,9 +251,10 @@ Each setting as it is called in Server Settings, its name in `config.toml`, and 
 | Syncthing address | `[syncthing]` `url` | `http://127.0.0.1:8384` |
 | Syncthing API key | `[syncthing]` `api_key` | found from Syncthing's own settings when possible |
 | Admins can install the Proton Drive program | `[proton]` `allow_download` | on |
+| Admins can install rclone (cloud storage) | `[rclone]` `allow_download` | on |
 | Notes folder | `[notes]` `notes_folder` | `~/Notes` |
 
-### Logs and records
+### Logs & Records
 
 | Setting | In config.toml | Default |
 | :--- | :--- | :--- |
@@ -311,6 +316,113 @@ show_global_refresh = false
 
 ---
 
+## Admin Rights in the Terminal (Linux)
+
+Brum's Linux service is locked down by design. Its start-up file (`brum.service`) contains two protections, and everything Brum starts inherits them, the terminal included:
+
+* **`NoNewPrivileges=true`**: no program started by Brum can gain more rights than it was started with. `sudo`, `su` and other programs that switch to another account stop with *"The 'no new privileges' flag is set"*. This also stops other programs that need such rights, for example `fusermount` (mounting with `sshfs` or `rclone mount`), `passwd` and `pkexec`.
+* **`ProtectSystem=true`**: the system folders `/usr`, `/boot` and `/efi` are read-only for Brum and everything it starts, even for root. Installing or updating software from a Brum terminal fails, even with `sudo`.
+
+With the default settings the terminal runs as the signed-in person's own Linux account (`drop_privileges`), so it can do what that account can, no more. That is the safe default, and it stays the default. If you want to do admin work from a Brum terminal, you can lift these protections yourself on the machines where you want that.
+
+### Allowing `sudo` in the terminal
+
+In a normal terminal or SSH session on that machine (not inside Brum):
+
+```bash
+sudo systemctl edit brum
+```
+
+An editor opens. Add these three lines in the space it marks, between the two comment lines near the top, then save and close. The first line, `[Service]`, is needed: without it the other two are silently ignored.
+
+```ini
+[Service]
+NoNewPrivileges=false
+ProtectSystem=false
+```
+
+Then restart Brum and open a new Brum terminal (terminals that are already open keep the old rules):
+
+```bash
+sudo systemctl restart brum
+```
+
+Check that the change took:
+
+```bash
+systemctl show brum -p NoNewPrivileges -p ProtectSystem
+```
+
+It should say `NoNewPrivileges=no` and `ProtectSystem=no`. If it still says `yes`, run `sudo systemctl edit brum` again and check that `[Service]` is there and that the lines are not below the comment *"Lines below this comment will be discarded"*.
+
+`sudo` now works in the Brum terminal as it does over SSH: for accounts allowed to use it, and with that account's password. Your change is kept in its own file (`/etc/systemd/system/brum.service.d/override.conf`), so Brum updates do not undo it.
+
+**To undo it:** `sudo systemctl revert brum`, then `sudo systemctl restart brum`.
+
+### What you give up
+
+* Anyone who can open a Brum terminal with an account that may use `sudo` can then do **anything** on the machine. A stolen or left-open Brum login becomes as powerful as an SSH login of that account.
+* Brum itself runs as root. Without `ProtectSystem`, a flaw in Brum could change programs in `/usr`, not only Brum's own files.
+
+On a home network, behind your own sign-in and never on the open internet, many people find that a fair trade. Decide per machine.
+
+### Opening up less
+
+You do not have to lift both protections:
+
+* **Only `sudo`, system folders stay read-only:** add only `NoNewPrivileges=false`. `sudo` works, but installing software still fails.
+* **Only some system folders writable:** keep `ProtectSystem=true` and name the folders you need, for example `ReadWritePaths=/usr/local`.
+* **Only mounting with `sshfs` or `rclone mount`:** this also needs `NoNewPrivileges=false`, because `fusermount` has to gain rights for a moment.
+
+Who may open a terminal at all is set under [Terminal](#terminal) in Server Settings: by default only administrators, and only with Linux accounts. Turning off "Run as the signed-in person" (`drop_privileges`) gives every allowed person a **root** shell, without a password; that is rarely what you want.
+
+### Brum you run as your own user
+
+A Brum installed with `brum service install` runs as your own account, from `~/.config/systemd/user/brum.service`. It has `NoNewPrivileges=true` as well, but no read-only system folders. To allow `sudo` there:
+
+```bash
+systemctl --user edit brum          # add: [Service] and NoNewPrivileges=false
+systemctl --user restart brum
+```
+
+Undo with `systemctl --user revert brum`. A Brum you start by hand in a terminal has neither protection.
+
+### `/tmp` is the real `/tmp`
+
+Brum's service shares `/tmp` with the rest of the machine on purpose. Its terminal and panels see the same `/tmp` as an SSH login, so:
+
+* files you save in `/tmp` from Brum stay there when Brum restarts, and other programs can see them;
+* `tmux` and `screen` sessions started in a Brum terminal keep working after a Brum restart, and you can attach to them from SSH.
+
+Brum's own temporary files get random names that cannot be guessed, so sharing `/tmp` does not put them at risk.
+
+**Upgrading from 1.24.1 or older:** the Debian and Arch Linux packages replace the start-up file for you; restart Brum afterwards. The LXC install script (`install.sh`) replaces it and restarts Brum itself. Two cases need one extra step:
+
+* **You copied `brum.service` by hand** (from the download archive): copy the new one over it, then run `sudo systemctl daemon-reload` and `sudo systemctl restart brum`.
+* **You used `brum service install`**: run it again, then `systemctl --user daemon-reload` and `systemctl --user restart brum`.
+
+Until then Brum keeps its old private `/tmp`, which is emptied on every restart. Check with `systemctl show brum -p PrivateTmp` (add `--user` for the second case): it should say `PrivateTmp=no`.
+
+**To give Brum its own `/tmp` again** on a machine, run `sudo systemctl edit brum` and add:
+
+```ini
+[Service]
+PrivateTmp=true
+```
+
+Then run `sudo systemctl restart brum` (for `brum service install`, use `systemctl --user edit brum` and `systemctl --user restart brum`). Undo it with `sudo systemctl revert brum`. Doing this costs you three things:
+
+* every Brum restart empties Brum's `/tmp`;
+* `/tmp` in Brum's panels is not the `/tmp` other programs see;
+* `tmux` and `screen` sessions started in a Brum terminal are cut off on every restart. They keep running, but nothing can reach them any more.
+
+### Docker and Windows
+
+* **Docker:** the terminal is a shell inside the container, not on the host, and the image has no `sudo`. The `no-new-privileges` line in `docker-compose.yml` is the same protection for the container. See [The Terminal in Docker](Docker-Deployment#4-the-terminal-in-docker).
+* **Windows:** none of this applies. The Windows service has its own rules; see the [Windows manual](Windows-Desktop).
+
+---
+
 ## Stored Passwords & Tokens
 
 Passwords and tokens Brum has to use again (bookmark and shared-mount logins, SFTP and Fleet logins kept with backups, Fleet tokens in user settings) are stored **encrypted** in the database. The key is in **`brum-secrets.key`**, next to the database, readable only by Brum's user; Brum creates it on first start.
@@ -358,7 +470,7 @@ To federate nodes without managing static per-node API tokens:
 * **Checks at start-up**: the log says where the secret came from, never the secret. Brum warns when it is shorter than 32 characters. On Linux and macOS it warns when other users can read the file (use `chmod 600`, or `640` with a group for Brum). On Windows it limits the file to Brum's own account, SYSTEM and Administrators.
 * In `[[fleet.nodes]]`, set `token = ""` (or omit `token`).
 * When `token` is empty, Brum's Gateway Hub automatically forwards the caller's active session JWT. Because both nodes share the master signing secret, the remote node validates the signature and authenticates the user instantly.
-* **Static API Tokens**: If a remote node does *not* share the same secret key, create a static API Token on that node (**Settings -> Security -> API Tokens**) and set `token = "<your_token>"` in `config.toml`.
+* **Static API Tokens**: If a remote node does *not* share the same secret key, create a static API Token on that node (**Admin Control Panel → API & Fleet Tokens**) and set `token = "<your_token>"` in `config.toml`.
 
 ### 2. Joining with a Pairing Code
 The quickest way to add a machine, without copying secrets by hand:
@@ -400,7 +512,7 @@ With the two panes on different Fleet machines, **F5** (copy) and **F6** (move) 
 * **Pause, Resume, Stop, Retry**: from the task list. **Retry** copies again only the files that did not make it, and a large file that broke off continues where it stopped.
 * **Checked**: with **Security & Integrity Checks** on (the shield in the header, on by default), every file's SHA-256 is worked out on each machine and compared before the copy replaces anything. Each file is written to a temporary `.name.brum-part` file first, so a broken copy never overwrites a good file. A move removes the original only after its copy is checked.
 * **Folders**: whole folders are copied, empty ones included. A same-named item at the target is replaced, or kept with a new name such as `photo (1).jpg` when you choose Keep both.
-* **How many at once**: *Copies between machines at the same time* in Server Settings → Several machines (`[fleet] transfer_jobs`, default `2`). Further copies wait their turn.
+* **How many at once**: *Copies between machines at the same time* in Server Settings → Fleet (`[fleet] transfer_jobs`, default `2`). Further copies wait their turn.
 * **Logins**: each machine uses its usual Fleet login (its `token`, or the shared signing secret). For a direct copy, the receiving machine is given the login for the sending machine for that copy. Read-only machines (`read_only = true`) are never written to.
 * **Older machines**: a machine still on Brum 1.22 or older does not understand these copy jobs. Brum then says so and copies through the browser as before; keep the tab open until it finishes. The same happens for places such as SFTP or Samba opened inside a pane.
 
@@ -440,7 +552,7 @@ Each Brum keeps a record of who changed which files on it: **Admin Panel → Act
 * **What is recorded**: saving, new folders, renaming, deleting (to the trash or for good), copying and moving (also between Fleet machines), uploads, packing and unpacking archives, permissions and owners, shares, the trash, user accounts and API tokens, server settings (changes, moves from `config.toml`, and new addresses kept or undone), and saving `config.toml` from the web editor. Each entry has the time, the person, what happened, the path and more details; failures are marked with their reason, refusals included.
 * **Fleet**: a change made through the Fleet is recorded on the machine where it happens, under the person's name, so each machine has its own complete record. Removals sent by another Brum (backups, syncing) are recorded one by one; files arriving from another Brum are recorded as the copy or backup on the Brum that runs it.
 * **Search and download**: search paths, actions and details, filter by person, days or failures only, and download what is shown as a CSV file for a spreadsheet (cells that a spreadsheet would run as formulas are made harmless).
-* **Settings**: *Keep an Activity Log* and *Keep entries for (days)* in Server Settings → Logs and records (default 90; `0` keeps everything). Entries are stored in Brum's database; recording never slows down the operation itself.
+* **Settings**: *Keep an Activity Log* and *Keep entries for (days)* in Server Settings → Logs & Records (default 90; `0` keeps everything). Entries are stored in Brum's database; recording never slows down the operation itself.
 * **Not recorded**: reading, viewing and downloading files, and passwords (addresses with passwords are masked).
 
 ---

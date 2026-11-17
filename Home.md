@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/showcase-hero.webp" alt="Brum with three panels on three machines: photos on this computer, the same folder on the NAS, and films on the media PC" width="800" />
   <p><em>All your machines, disks and cloud storage in one file manager — By Woofson</em></p>
   <p>
-    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.24.1-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
+    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.25.0-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
     <a href="https://crates.io/crates/brum"><img src="https://img.shields.io/crates/v/brum?style=flat-square&color=f59e0b" alt="Crates.io" /></a>
     <img src="https://img.shields.io/badge/rust-2021_edition-orange?style=flat-square" alt="Rust 2021" />
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License MIT" />
@@ -61,7 +61,7 @@ To set up a main Brum and two more machines, see [Several machines in ten minute
 Beyond the Fleet, Brum is a file manager you use in the browser, written in Rust. It follows the classic two-pane style of Total Commander and Midnight Commander, so the keyboard does most of the work, and adds a set of everyday tools (see [Built-in Tools](#built-in-tools)).
 
 * **Up to four panes**, each with its own tabs. Copy, move and compare between them with the classic <kbd>F1</kbd>–<kbd>F10</kbd> keys, drag and drop, or touch.
-* **Local and remote storage in one view**: your disks and USB drives next to SFTP, SMB, WebDAV, S3, NFS and Proton Drive. You can also browse inside archives and disk images.
+* **Local and remote storage in one view**: your disks and USB drives next to SFTP, SMB, WebDAV, S3, NFS, Proton Drive, and Jottacloud, Google Drive, OneDrive, Dropbox and many more cloud services through rclone. You can also browse inside archives and disk images.
 * **Several users**, each limited to their own folders, with optional read-only accounts and sign-in through your own identity provider (OIDC).
 * **Runs where you need it**: as a desktop app on Linux and Windows, in Docker on a server or NAS, or as a background service.
 
@@ -191,6 +191,7 @@ All operational runbooks, platform guides, and security manuals are available on
 * [**Keyboard Shortcuts & Navigation**](Keyboard-Shortcuts) — Orthodox <kbd>F1</kbd>–<kbd>F10</kbd> keys, media player keys, touch gestures.
 * [**Settings and Configuration**](Configuration) — Server Settings, what stays in `config.toml`, and every setting with its default.
 * [**Remote Protocols & VFS Guide**](Protocols-and-VFS) — SFTP, SMB, NFS, WebDAV, S3, Proton Drive, Hetzner.
+* [**Cloud Storage (rclone)**](Cloud-Storage) — Jottacloud, Google Drive, OneDrive, Dropbox and more in panes and backups.
 * [**Transparent Encrypted Vaults Guide**](Encrypted-Vaults) — Argon2id + AES-256-GCM in-memory containers.
 * [**Advanced Sharing & Client Portals**](Advanced-Sharing-and-Client-Portals) — Public links, granular ACLs, dynamic watermarking, upload dropzones.
 * [**Windows Desktop & Packaging**](Windows-Desktop) — Winget, Scoop, NSIS Setup, MSI, and Portable ZIP.

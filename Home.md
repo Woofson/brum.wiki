@@ -4,7 +4,7 @@
   <img src="https://raw.githubusercontent.com/Woofson/brum/main/assets/showcase-hero.webp" alt="Brum with three panels on three machines: photos on this computer, the same folder on the NAS, and films on the media PC" width="800" />
   <p><em>All your machines, disks and cloud storage in one file manager — By Woofson</em></p>
   <p>
-    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.25.0-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
+    <a href="https://github.com/Woofson/brum/releases/latest"><img src="https://img.shields.io/badge/version-v1.25.1-amber?style=flat-square&color=f59e0b" alt="Version" /></a>
     <a href="https://crates.io/crates/brum"><img src="https://img.shields.io/crates/v/brum?style=flat-square&color=f59e0b" alt="Crates.io" /></a>
     <img src="https://img.shields.io/badge/rust-2021_edition-orange?style=flat-square" alt="Rust 2021" />
     <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License MIT" />
@@ -207,7 +207,7 @@ All operational runbooks, platform guides, and security manuals are available on
 
 ## Support & Contributions
 
-Brum is made by one person in their spare time. If it has been useful to you, and only if you feel like it, you're very welcome to buy me a coffee. Thank you!
+I am very humbled for your support. If you find Brum worthy of a ko-fi, I would be very very grateful. Thank you.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/J7P327BXTR)
 
@@ -215,5 +215,5 @@ Brum is made by one person in their spare time. If it has been useful to you, an
 
 ## License
 
-MIT License © [Bolt J Woofson](https://www.arf.ac) @ Woofsons Lab
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Bolt J Woofson.
 

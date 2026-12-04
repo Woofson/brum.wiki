@@ -2,6 +2,8 @@
 
 Brum is built from the ground up to run seamlessly behind **any reverse proxy**, **mesh VPN**, or **Cloudflare Tunnel** with zero configuration required.
 
+> **Brum can also serve HTTPS by itself**, with a certificate it makes or with your own files, without a proxy: see [HTTPS](Configuration#https). A proxy is still the better choice for anything reachable from the internet. If you turn on Brum's own HTTPS behind a proxy, let the proxy connect to Brum with `https://`.
+
 It supports:
 - **Automatic WebSockets over HTTPS (`wss://`)** for the interactive PTY terminal.
 - **Dynamic Viewport & Safe Area (`100dvh`)** for mobile browsers (Vivaldi, Chrome, Firefox, Safari).

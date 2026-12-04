@@ -33,19 +33,15 @@ When you open Brum, the browser shows its own copy first and then takes the mach
 
 A few things to know:
 
-- **A brand-new Brum, or a new account, starts from the browser's copy.** The first time a browser signs in and the machine has nothing saved for you yet, the browser's copy becomes the machine's copy. That is why a theme or name from an older Brum at the same address can come back after a fresh install.
+- **A brand-new Brum, or a new account, starts from Brum's own defaults.** When the machine has nothing saved for you yet, the browser forgets what it remembered and the page opens again with Brum's defaults. What a browser remembered may belong to another account, or to an older Brum at the same address, so it is never taken over.
 - **Each Fleet machine keeps its own copy.** Settings made on one machine do not follow you to another machine in the Fleet.
-- **The name badge, the app title and the login page title are saved as your own settings for now**, not as the machine's. They will move to Server Settings later.
+- **The machine name badge and the login page are not your own settings.** They belong to the machine, so everyone sees the same, in every browser. Admins set them in **Admin → Server Settings → Machine Name Badge & Login Page**.
 
 #### Starting over with default settings
 
-Removing only one of the two copies is not enough: the other one fills it again. To start clean everywhere:
+Open **Settings → Account → Sync Between Devices** and click **Reset to Brum's defaults**. Brum asks first. Then the machine's copy of your settings is removed, and this browser reloads with Brum's defaults. Your other browsers do the same the next time they open Brum.
 
-1. In every browser you use Brum in **except one**, delete Brum's site data. In most browsers: the padlock or site icon in the address bar, then **Cookies and site data** (or **Site settings**), then **Delete**. This signs you out there.
-2. In the last browser, open **Settings → Account → Sync Between Devices** and click **Reset Server Defaults**. Then delete Brum's site data in this browser too.
-3. Sign in again. Brum starts with its default settings, and they become your new copy on the machine.
-
-Server Settings, Fleet machines and everything else an admin sets are not affected.
+Only personal settings are reset. Notes kept in the browser, game scores and where tool windows were placed are left alone, and so are Server Settings, Fleet machines and everything else an admin sets.
 
 ---
 
@@ -55,7 +51,7 @@ Open the **Admin Control Panel** (avatar menu) → **Server Settings**.
 
 * **Groups**: the settings are grouped as *Network & Access*, *Sign-in*, *Single Sign-On*, *Folders*, *Fleet*, *Terminal*, *Chewtoys*, *Defaults for New Users*, *Other Services* and *Logs & Records*. Every setting says what it does. **Find a setting…** searches all of them.
 * **Changing**: switches, choices in words, a folder picker for folders, and a list editor for shared folders. Changes collect in a bar at the bottom with **Undo** and **Save**. Values are checked before anything is saved: a folder that does not exist, a port that cannot work or a badly written address is refused with a plain message, and nothing is saved.
-* **When changes apply**: when Brum restarts. Saved changes are marked **After restart**, and **Restart Brum now** restarts it from the page (copies and other tasks in progress are interrupted).
+* **When changes apply**: when Brum restarts. Saved changes are marked **After restart**, and **Restart Brum now** restarts it from the page (copies and other tasks in progress are interrupted). The machine name badge, the login page and the browser tab title are the exception: they show as soon as they are saved.
 * **Badges**:
   * **In config.toml** (lock): set in the file, which wins. Change it there, or remove it from the file to change it here.
   * **BRUM_…** (lock): set by that environment variable, which wins.
@@ -167,7 +163,6 @@ Each setting as it is called in Server Settings, its name in `config.toml`, and 
 | Can be opened from | `[server]` `host` | Every network this machine is on (`0.0.0.0`) |
 | Port | `[server]` `port` | `3140` |
 | Name of this machine | `[server]` `server_name` | empty |
-| Stay signed in for (hours) | `[server]` `session_duration_hours` | `72` |
 | Largest upload (MB) | `[server]` `upload_max_size_mb` | `20480` |
 | Extra web addresses Brum is opened at | `[server]` `allowed_origins` | none |
 | Reverse proxies to trust | `[server]` `trusted_proxies` | none |
@@ -214,6 +209,20 @@ Each setting as it is called in Server Settings, its name in `config.toml`, and 
 ### Safety
 
 The safety settings for everyone are on their own page, **Admin Control Panel → Security & Safety**, next to auto-lock. They are saved the same way as the other Server Settings.
+
+### Sign-ins & Locking
+
+Also on **Admin Control Panel → Security & Safety**. Brum's server enforces these for every open window, also for the same login in other tabs, and a change applies at once, without a restart. "Idle" means nobody typed or clicked in Brum; copies running on their own do not count.
+
+| Setting | In config.toml | Default |
+| :--- | :--- | :--- |
+| Sign-ins last | `[server]` `session_duration_hours` | 3 days (`72`) |
+| Sign out when idle for | saved in Brum only | 8 hours |
+| Lock the screen when idle | saved in Brum only | on |
+| Lock after | saved in Brum only | 15 minutes |
+| Don't lock during copies | saved in Brum only | on |
+
+A locked login can only be unlocked (with the password) or signed out; the lock lasts through a restart of Brum. Signing out when idle also happens while the screen is locked and when the browser is closed. If `session_duration_hours` is written in `config.toml`, the page shows it but it can only be changed in the file.
 
 | Setting | In config.toml | Default |
 | :--- | :--- | :--- |
@@ -264,9 +273,24 @@ On Linux, `sudo` does not work in the terminal of the Brum service, on purpose. 
 | Number of panels | `[ui]` `default_pane_count` | `2` |
 | How files are listed | `[ui]` `default_view_mode` | Details (`details`) |
 | Show hidden files | `[ui]` `show_hidden_files` | on |
-| Browser tab title | `[ui]` `window_title` | empty |
-| Login page title | `[ui]` `login_title` | empty (Brum's own) |
+| Browser tab title (for people who have not chosen their own) | `[ui]` `window_title` | empty |
 | Icon next to the clock | `[desktop]` `enable_tray` | on |
+
+### Machine Name Badge & Login Page
+
+How this machine shows itself to everyone. These apply as soon as they are saved, without a restart.
+
+| Setting | In config.toml | Default |
+| :--- | :--- | :--- |
+| Show the machine name badge | `[ui]` `show_hostname_badge` | on |
+| Text on the badge | `[ui]` `hostname_badge` | empty ("Name of this machine", else the computer's own name) |
+| Badge colour | `[ui]` `hostname_color` | grey (`slate`); `custom` uses the four colours below |
+| Badge style | `[ui]` `hostname_style` | text only (`text`) |
+| Badge icon | `[ui]` `hostname_icon` | none (`none`) |
+| Badge size | `[ui]` `hostname_size` | medium (`md`) |
+| Own colours: text, background, border, glow | `[ui]` `hostname_custom_text`, `hostname_custom_bg`, `hostname_custom_border`, `hostname_custom_glow` | empty (Brum's own); a colour like `#f59e0b` or `rgba(245, 158, 11, 0.35)` |
+| Login page title | `[ui]` `login_title` | empty (Brum's own) |
+| Line under the login title | `[ui]` `login_subtitle_template` | empty (`$hostname, running Brum`); can use `$hostname`, `$ip`, `$os`, `$arch`, `$version` |
 
 ### Other services
 
@@ -463,10 +487,51 @@ Passwords and tokens Brum has to use again (bookmark and shared-mount logins, SF
 `default_admin_pass` in `config.toml` operates under specific security rules:
 
 1. **One-Time Database Seeding Only**:
-   The `default_admin_pass` setting is evaluated **only** on the very first startup when the SQLite database (`brum.db`) contains zero users. Once seeded, user credentials are stored as Argon2 hashes in the database. Editing `default_admin_pass` in `config.toml` afterwards has **no effect** on existing accounts. Passwords are changed in Brum (avatar menu → **User Profile & Account Settings**), or the built-in admin gets a new one with `brum reset-admin-password`.
+   The `default_admin_pass` setting is evaluated **only** on the very first startup when the SQLite database (`brum.db`) contains zero users. Once seeded, user credentials are stored as Argon2 hashes in the database. Editing `default_admin_pass` in `config.toml` afterwards has **no effect** on existing accounts. Passwords are changed in Brum (see [Accounts & Passwords](#accounts--passwords)), or the built-in admin gets a new one with `brum reset-admin-password`.
 2. **Insecure Default Guard (`"brum"` vs Custom Password)**:
-   * **If left as `"brum"` (or blank)**: Brum deliberately rejects `"brum"` as an insecure default and generates a cryptographically random 20-character password on startup. It prints the credentials to stdout (so `docker logs` shows them) and writes them to `initial_admin_credentials.txt` in the same folder as the database (`brum.db`). The password is never written to the log files. The note stays until the `admin` password is changed. Logging in with `admin` / `brum` will fail.
+   * **If left as `"brum"` (or blank)**: Brum deliberately rejects `"brum"` as an insecure default and generates a cryptographically random 20-character password on startup. It prints the credentials to stdout (so `docker logs` shows them) and writes them to `initial_admin_credentials.txt` in the same folder as the database (`brum.db`). The password is never written to the log files. At the first sign-in Brum asks for a new password, and the note is removed once it is chosen. Logging in with `admin` / `brum` will fail.
    * **If set to a custom password before first boot**: The configured custom password is used verbatim for the initial account.
+
+## Accounts & Passwords
+
+These rules are for Brum's own accounts (made in **Admin → Users**). Accounts of the computer (Linux or Windows logins) and single sign-on accounts have no password in Brum: change it on the computer, or with your identity service. Brum shows no password buttons for them.
+
+* **Changing your own password**: **Settings → Account → Password**. It asks for your current password, and the new one twice. Your other logins end; this browser stays signed in.
+* **Rules for new passwords**: at least 12 characters, not the username, and not the current password. The minimum is **Shortest new password** in **Server Settings → Sign-in** (`[auth]` `min_password_length`). Passwords already in use keep working until they are changed.
+* **New accounts** choose their own password at their first sign-in: **Must choose a new password at first login** is ticked when an admin makes the account, and can be unticked.
+* **Reset password**: in **Admin → Users**, on a Brum account. Either **Generate a random password** (shown once, with a Copy button) or **Set a password** (typed twice). **Must choose a new password at next login** is ticked by default. All of that person's logins end.
+* **Must choose a new password**: until it is done, the person sees only a **Choose a new password** box after signing in, with **Log out** as the only other choice. Brum refuses everything else from that login, also on the other machines in the Fleet and for the account's API tokens.
+* **First admin password**: a password Brum made up (at the first start, or with `brum reset-admin-password`) must be replaced at the next sign-in.
+* **Admins cannot lock themselves out**: an admin cannot remove their own admin role, disable their own account, or delete it. Another admin can.
+* Password changes, resets and refused tries are written to the **Activity Log**, never the passwords themselves.
+
+## Two-Factor Authentication
+
+With two-factor authentication on, signing in asks for a 6-digit code from an authenticator app on your phone (Aegis, 2FAS, Google Authenticator, 1Password and others) after your password. A password alone is then not enough to get in. It works for Brum's own accounts and for accounts of the computer (Linux or Windows logins). Single sign-on accounts get it from their identity service instead, and standalone Brum has no sign-in to protect.
+
+* **Turning it on**: **Settings → Account → Two-Factor Authentication → Set up**. Scan the QR code with the app (or type the key shown under it), then type the code the app shows. Brum makes the QR code itself; the key never leaves Brum.
+* **Recovery codes**: 10 of them are shown once, right after turning it on, with **Copy** and **Download**. Keep them away from your phone. Each one works once instead of a code, for example when the phone is lost. The card shows how many are left.
+* **Signing in**: after the right password Brum asks for the code; a recovery code works there too. **Start over with another account** goes back to the password.
+* **New recovery codes** and **Turn off** ask for your password and a current code (or a recovery code). New codes replace the old ones.
+* **Each code works once**, and the phone's clock may be off by up to 30 seconds. After 5 wrong codes in a row Brum pauses code tries for that account for a few minutes.
+* **Unlocking the lock screen** asks only for the password while the login still works, unless an administrator turned on **Ask for a code when unlocking**. A login that has ended needs the code again, like any sign-in.
+* **Remember this device**: when an administrator allows it, the code step has a tick box. Ticked, that browser skips the code for the number of days the administrator chose (7, 30 or 90). The card in **Settings → Account** lists the remembered devices with **Forget** and **Forget all devices**. A password change, turning two-factor authentication off, an administrator reset or ending all logins forgets them too.
+* **Fleet**: a login made on another Fleet machine without a code is refused on a machine where the account has two-factor authentication on, or where it is required for the account's role. Sign in on that machine directly, or turn it on on the machine you sign in to as well. Scheduled Fleet backups are not affected.
+* The secret is stored encrypted with Brum's secret key, and recovery codes and remembered devices only as fingerprints. Turning it on or off, new recovery codes, signing in with a recovery code, remembering and forgetting devices, administrator resets and refused codes are written to the **Activity Log**.
+
+### Rules for administrators
+
+**Admin Control Panel → Security & Safety → Two-Factor Authentication**. Saved rules apply at once.
+
+| Setting | Default | What it does |
+|---|---|---|
+| Required for | nobody | Administrators, standard users and/or read-only users must use it. Someone in such a role without it can only set it up after signing in (scripts using their API tokens are refused until then). They cannot turn it off. |
+| Ask for a code when unlocking | off | People with two-factor authentication on type a code on the lock screen as well as the password. A remembered device skips it. |
+| Remember a device for | off | Lets people tick **Remember this device** at the code step. Turning it off forgets every remembered device. |
+
+The card also lists the active accounts that do not use two-factor authentication yet. In **Users**, accounts with it show a **2FA** badge, and accounts that need it but have not set it up show **2FA missing**.
+
+**Lost phone**: **Users → Reset 2FA** on that person's card turns their two-factor authentication off, forgets their remembered devices and ends all their logins. If their role requires it, they set it up again at their next sign-in.
 
 ## Browser Login Cookie
 
@@ -476,6 +541,94 @@ When you log in from the web page, Brum keeps the login only in a protected cook
 * **Scripts and tools are unchanged**: `POST /api/auth/login` still returns the login in its reply, and API tokens work as before with `Authorization: Bearer …`.
 * **Upgrading**: a browser that still holds a login stored by an older Brum swaps it once for the protected cookie and then forgets the old copy. Nobody has to log in again.
 
+## HTTPS
+
+Brum can serve HTTPS by itself, so passwords, login cookies and files travel encrypted on your network without a reverse proxy. It is off by default. Browsers also allow more over HTTPS from other devices: installing Brum as an app, the clipboard and more.
+
+Turn it on in **Admin Control Panel → Server Settings → HTTPS**, then restart Brum:
+
+| Choice | What it means |
+|---|---|
+| **Off (plain http)** | The default. |
+| **On, with Brum's own certificate** | Brum makes a certificate for this machine and keeps it next to its database (`brum-https-cert.pem`, `brum-https-key.pem`). It works at once, but each browser warns the first time, because nobody vouches for it yet. Compare the fingerprint, continue, or trust it once on the device (see below). |
+| **On, with my certificate files** | Your own certificate and its private key, as PEM files: from Let's Encrypt (certbot, acme.sh), `tailscale cert`, or your own certificate authority. Browsers do not warn. See [A free certificate browsers trust](#a-free-certificate-browsers-trust-lets-encrypt). |
+
+**Trying it out safely**: after the restart, open Brum at its https address and press **Keep it** within two minutes. If nobody does, for example because the browser cannot reach Brum any more, Brum goes back to how it was and restarts, as with a new address or port.
+
+The **status** at the top of the HTTPS section shows whether Brum serves HTTPS (or a reverse proxy does), until when the certificate is valid, and its **fingerprint**: a long code to compare with what the browser shows (click the padlock or the warning, then the certificate details). With Brum's own certificate it also lists the names and addresses it covers, warns when this machine has new ones it does not cover, and has **Make a new certificate** and **Download the certificate**.
+
+* **Same port**: Brum answers HTTPS on its usual port (3140), so the address becomes `https://machine:3140`.
+* **Plain http** from other devices is sent on to the same address with `https://`. From the machine itself, `http://localhost` keeps working, for local tools and Docker health checks; browsers treat `localhost` as secure already.
+* **Brum's own certificate** covers this machine's name (also with `.local`), `localhost`, and its IPv4 addresses on your home network and VPNs (Tailscale, NetBird, WireGuard). Add other names or addresses under **Extra names for Brum's own certificate**, then press **Make a new certificate**. It lasts 825 days (the longest Apple devices accept) and is renewed by itself at a start in its last 30 days. A new certificate has a new fingerprint, so devices that trusted the old one ask again.
+* **Your own files**: renewals are picked up within a minute, without a restart. If the new files do not fit together yet (for example the certificate is renewed a moment before its key), Brum keeps the previous certificate until they do. Server Settings and the `config.toml` editor refuse files that cannot be used.
+* **Problems stop the start**: a missing or unreadable file, a file that is not PEM, or a key that does not belong to the certificate. The log says which. Brum never falls back to plain http quietly when HTTPS was asked for. To get back in, start Brum once with the environment variable `BRUM_HTTPS=off`.
+* **Keep the key private**: Brum's own key is readable only by Brum's account. For your own key, Brum warns on Linux and macOS when every account on the machine can read it: use `chmod 600` (or `640` with a group for Brum's account).
+* **Tell browsers to always use https** (HSTS, off by default): browsers then refuse plain http to this address for a year, even if you turn HTTPS off again. Turn it on only once HTTPS works well, and not with Brum's own certificate.
+* **Desktop mode** (`brum -s`) stays on `http://localhost` and ignores these settings.
+* **Behind a reverse proxy**: nothing changes while Brum's own HTTPS is off. If you turn it on, let the proxy connect to Brum with `https://`, or the proxy gets the redirect to https.
+* **Fleet**: on the other Fleet machines, change this machine's address to `https://`. Machines that pair with a code remember each other's certificates; for others, compare and trust the certificate in Manage Fleet. See [Machines on https](Several-Machines-Fleet#machines-on-https).
+
+### In `config.toml` or the environment
+
+```toml
+[server]
+https = "certificate"                      # "off", "self-signed" or "certificate"
+tls_cert = "/etc/brum/tls/fullchain.pem"   # with "certificate": the certificate, with its chain
+tls_key = "/etc/brum/tls/privkey.pem"      # its private key
+# tls_names = ["files.home.arpa"]          # extra names for Brum's own certificate
+# hsts = false
+```
+
+Environment variables win over both: `BRUM_HTTPS`, `BRUM_TLS_CERT`, `BRUM_TLS_KEY`, `BRUM_HSTS`. Giving `BRUM_TLS_CERT` and `BRUM_TLS_KEY` alone also turns HTTPS on with those files (handy in Docker).
+
+### Trusting Brum's own certificate on a device
+
+Download it on the device from **Server Settings → HTTPS → Download the certificate** (or from `https://machine:3140/api/public/https-certificate`), check that its fingerprint matches the one Brum shows, then:
+
+* **Windows**: open the file → **Install Certificate** → **Current User** → **Place all certificates in the following store** → **Trusted Root Certification Authorities**. Restart the browser. (Firefox keeps its own list: **Settings → Privacy & Security → Certificates → View Certificates → Servers → Import**.)
+* **macOS**: open the file, which adds it to **Keychain Access**. Double-click it there → **Trust** → **When using this certificate: Always Trust**.
+* **Linux**: Chrome and Chromium: **Settings → Privacy and security → Security → Manage certificates → Servers** (or Authorities) **→ Import**. Firefox: as on Windows. System-wide (Debian, Ubuntu): copy it to `/usr/local/share/ca-certificates/` with a `.crt` name and run `sudo update-ca-certificates`.
+* **Android**: **Settings → Security → More security settings → Encryption & credentials → Install a certificate → CA certificate** (names differ a little per phone). Some apps only trust certificates that came with the phone; browsers accept it.
+* **iPhone and iPad**: open the downloaded file and allow the profile, then **Settings → General → VPN & Device Management** → install it. Then **Settings → General → About → Certificate Trust Settings** and switch it on.
+
+Trusting it vouches only for this one certificate. After **Make a new certificate**, trust the new one the same way.
+
+### A free certificate browsers trust (Let's Encrypt)
+
+Brum does not fetch certificates from Let's Encrypt itself; tools made for that do it well, and Brum picks up their files. A certificate from Let's Encrypt is trusted by every browser and phone, and by other Fleet machines, with no warnings and nothing to install on devices. It lasts 90 days; the tools below renew it by themselves, and Brum notices the new files within a minute, without a restart.
+
+What you need: a name for the machine that ends in a real domain (such as `files.example.com`, or the `….ts.net` name Tailscale gives you). Addresses like `192.168.1.20` or `nas.local` cannot get one. Nothing has to be opened to the internet with the ways below. Note that names in these certificates are published in public certificate logs, so pick a name that gives nothing away.
+
+**With Tailscale** (the simplest, if you use it): turn on **HTTPS certificates** in the Tailscale admin console (DNS page), then on the machine:
+
+```bash
+sudo mkdir -p /etc/brum/tls
+sudo tailscale cert --cert-file /etc/brum/tls/fullchain.pem --key-file /etc/brum/tls/privkey.pem nas.your-tailnet.ts.net
+```
+
+Run the same command again once a month, for example from a monthly cron job (`sudo crontab -e`), so the certificate never expires. It works only at the `….ts.net` name, through Tailscale.
+
+**With your own domain** (works with NetBird, a VPN, or just your home network): the tools prove you own the domain through your domain provider (the "DNS challenge"), so the machine does not need to be reachable from the internet.
+
+1. At your domain provider, or in your router's own name settings, point a name such as `files.example.com` at the machine's address on your network (for example `192.168.1.20`). Some routers refuse names that point to home addresses; allow the name in the router's settings if it does not work (often called DNS rebind protection).
+2. Get the certificate with a tool that talks to your provider. With [acme.sh](https://github.com/acmesh-official/acme.sh), which knows most providers (Cloudflare shown here; set the provider's API token first as its instructions say):
+
+   ```bash
+   acme.sh --issue --dns dns_cf -d files.example.com
+   sudo mkdir -p /etc/brum/tls
+   acme.sh --install-cert -d files.example.com \
+     --fullchain-file /etc/brum/tls/fullchain.pem \
+     --key-file /etc/brum/tls/privkey.pem
+   ```
+
+   acme.sh renews by itself and copies the new files to the same place each time. [certbot](https://certbot.eff.org) with a DNS plugin works too (`sudo certbot certonly --dns-cloudflare --dns-cloudflare-credentials /root/cloudflare.ini -d files.example.com`); its files are in `/etc/letsencrypt/live/files.example.com/`. On Windows, [win-acme](https://www.win-acme.com) can save the certificate as PEM files.
+3. In Brum: **Admin Control Panel → Server Settings → HTTPS → On, with my certificate files**, with `fullchain.pem` as the certificate and `privkey.pem` as the key. Restart, open `https://files.example.com:3140` and press **Keep it**.
+
+**Who may read the key**: Brum's account must be able to read the key file, and nobody else should. The Linux service runs as root, so `chmod 600` on the key is enough. In Docker, put the files in a folder you mount into the container and give its paths in `BRUM_TLS_CERT` and `BRUM_TLS_KEY`; for certbot, mount the whole `/etc/letsencrypt` folder read-only, because the files in `live/` point into `archive/`.
+
+**Fleet**: certificates from Let's Encrypt are trusted by the other machines straight away; use the name (`https://files.example.com:3140`) as the machine's address.
+
+**Already have a reverse proxy** (Caddy, Nginx Proxy Manager, Traefik)? It fetches and renews the certificate for you; leave Brum's own HTTPS off and see [Reverse Proxy](Reverse-Proxy-and-TLS).
 ---
 
 ## Fleet Federation, Defaults & User Overrides

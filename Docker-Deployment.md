@@ -32,7 +32,7 @@ docker run -d \
   ghcr.io/woofson/brum:latest
 ```
 
-> **Image Details**: All official Docker images (`:latest`, `:alpine`, `:v1.26.0`) are built natively on Alpine Linux 3.20 with static musl binaries.
+> **Image Details**: All official Docker images (`:latest`, `:alpine`, `:v1.27.0`) are built natively on Alpine Linux 3.20 with static musl binaries.
 
 Open `http://<SERVER_IP>:3140` in your browser:
 - **Default Username**: `admin`
@@ -81,7 +81,7 @@ services:
       - no-new-privileges:true
 ```
 
-**Settings**: once Brum runs, set it up in **Admin Control Panel → Server Settings**. Those settings are kept in the database on `./data`, so they survive updates of the container. The mounted `./config.toml` line is optional: a setting written there, or given as an environment variable such as `BRUM_PORT`, wins over Server Settings and shows there locked. Keep `BRUM_PORT` and `BRUM_BIND` as they are, so Brum keeps listening where the `ports:` line expects it.
+**Settings**: once Brum runs, set it up in **Admin Settings → Server Settings**. Those settings are kept in the database on `./data`, so they survive updates of the container. The mounted `./config.toml` line is optional: a setting written there, or given as an environment variable such as `BRUM_PORT`, wins over Server Settings and shows there locked. Keep `BRUM_PORT` and `BRUM_BIND` as they are, so Brum keeps listening where the `ports:` line expects it.
 
 ### Step 2: Start the Service
 ```bash

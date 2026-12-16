@@ -25,6 +25,7 @@ Only the latest release gets fixes, so keep Brum updated. New releases are liste
 
 | Severity | Problem | Affected | Fixed in | Published |
 | :--- | :--- | :--- | :--- | :--- |
+| Medium | [Removing a Fleet machine did not take back its login signing key](https://github.com/Woofson/brum/security/advisories/GHSA-76w2-w6cw-q7fr) | 1.23.0 to 1.28.0 | 1.29.0 | 2026-12-16 |
 | Medium | [Fleet login gave a system account the role another machine assigned it](https://github.com/Woofson/brum/security/advisories/GHSA-5ch7-vw5j-2fqv) | 1.24.0 and older | 1.24.1 | 2026-11-16 |
 | Low | [Unauthenticated configuration endpoint reveals Fleet machine names and addresses](https://github.com/Woofson/brum/security/advisories/GHSA-8rgf-8pgm-v444) | 1.22.0 and older | 1.23.0 | 2026-11-15 |
 | Low | [Unauthenticated system status reveals the service account name and home folder](https://github.com/Woofson/brum/security/advisories/GHSA-6p5c-gr9f-gxx7) | 1.21.0 and older | 1.22.0 | 2026-11-14 |
@@ -45,6 +46,6 @@ The full list, always current: [github.com/Woofson/brum/security/advisories](htt
 * **Use `https` across networks you do not control**, for example with a reverse proxy, so logins and pairing codes do not travel unencrypted.
 * **Keep every machine updated.** In a Fleet, update all machines, not only the main Brum.
 * **Give people only what they need**: their own folders, read-only accounts where that is enough, and [folder rules](Configuration#folder-rules) for shared places. The [activity log](Configuration#activity-log) shows who changed which files.
-* **Pair only machines you trust.** A machine in the Fleet can sign logins the other machines accept. See [Several machines (Fleet)](Several-Machines-Fleet#safety).
+* **Pair only machines you trust, and lock out what you remove.** A machine in the Fleet can sign logins the other machines accept, for any account. Remove machines with **Remove and lock out**, or change the Fleet key after a machine is lost or wiped. See [Several machines (Fleet)](Several-Machines-Fleet#safety).
 * **The Linux service is locked down**: `sudo` does not work in its terminal, and system folders are read-only. You can lift this per machine; see [Admin Rights in the Terminal](Configuration#admin-rights-in-the-terminal-linux) for how and what it costs.
 * **Protect the files next to the database**: `brum-secrets.key` unlocks saved passwords, and `fleet-secret.key` signs Fleet logins. Brum makes them readable to itself only; keep it that way, and keep them out of shared backups.

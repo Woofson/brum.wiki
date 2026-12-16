@@ -667,8 +667,8 @@ To federate nodes without managing static per-node API tokens:
   2. `BRUM_JWT_SECRET_FILE`: the path of a file holding the secret. Suits Docker secrets (`/run/secrets/brum_jwt`) and keeps the secret out of process listings and `docker inspect`.
   3. `jwt_secret` in `config.toml`: the secret itself.
   4. `jwt_secret_file` in `config.toml`: the path of a file holding the secret. The config file, and the web config editor, then only show the path.
-  5. `fleet-secret.key` next to the database: written when this machine joined a Fleet with a pairing code (see below).
-  6. None of these: a node-local secret derived from `brum-secrets.key`. Do not copy that key file between machines to share a secret; it also unlocks that machine's saved passwords.
+  5. `fleet-secret.key` next to the database: written when this machine joined a Fleet with a pairing code (see below), and replaced when the main Brum changes the Fleet key (`fleet-secret.next` holds a new key for a moment while it is handed over).
+  6. None of these: a node-local secret derived from `brum-secrets.key` (a main Brum whose Fleet key was changed derives a new one). Do not copy that key file between machines to share a secret; it also unlocks that machine's saved passwords.
 * **Secret files**: spaces and line breaks around the secret are ignored. If a named file is missing, unreadable or empty, Brum refuses to start instead of quietly using a node-local secret, which would split the Fleet's logins.
 * **Checks at start-up**: the log says where the secret came from, never the secret. Brum warns when it is shorter than 32 characters. On Linux and macOS it warns when other users can read the file (use `chmod 600`, or `640` with a group for Brum). On Windows it limits the file to Brum's own account, SYSTEM and Administrators.
 * In `[[fleet.nodes]]`, set `token = ""` (or omit `token`).
@@ -684,27 +684,26 @@ The quickest way to add a machine, without copying secrets by hand:
 3. The new machine receives the secret your main Brum signs logins with and keeps it in `fleet-secret.key` next to its database (readable only by Brum). Both machines list each other as Fleet machines, marked `paired`; nothing is written into `config.toml`.
 
 What to know:
-* **Trust**: a paired machine can sign logins that every machine sharing the secret accepts. Only pair machines you trust, as with a shared secret set by hand.
+* **Trust**: a paired machine can sign logins that every machine sharing the secret accepts, for any account, admin included. Only pair machines you own and trust, as with a shared secret set by hand.
 * **Accounts**: people need an account with the same name on each machine they use; the login is accepted, the account must exist.
 * **Sessions**: nobody signs in again on the main Brum; on the new machine everyone signs in again once.
 * **Codes**: a code is used up when a machine joins with it, and after 10 wrong codes in a short time every open code is cancelled. Making codes and joining are recorded in the activity log.
 * **Unencrypted networks**: over plain `http`, the secret travels unencrypted. Pair over your own network or an overlay network (NetBird, Tailscale, WireGuard), or put Brum behind `https`.
 * **A machine that already has a secret** (`BRUM_JWT_SECRET`, `jwt_secret`, ...) cannot join with a code; remove that setting first, or give it the Fleet's secret by hand.
-* **Removing**: **Fleet → Add machine** lists the paired machines with **Remove**. That removes the machine from the list; it keeps the secret, so to shut a machine out completely, change the Fleet's secret and pair the others again.
+* **Removing and locking out**: each machine's card in **Fleet Control → Manage Fleet** has **Remove** (also in the list under **Add machine**); on a machine that joined, the main Brum's card has **Leave this Fleet** instead. **Remove and lock out** changes the Fleet key and gives the new one only to the machines that stay, so the removed machine cannot sign in anywhere any more; **Only remove from the list** leaves it the key. **Fleet → Fleet key → Change Fleet key…** changes the key without removing anything. See [Removing a machine and locking it out](Several-Machines-Fleet#removing-a-machine-and-locking-it-out).
 * **Addresses**: the new machine tells the main Brum its name and the network address it uses towards it. A Brum that can only be opened from its own computer cannot be reached by others: in Server Settings, set *Can be opened from* to *Every network this machine is on*.
 
-### 3. Config Defaults vs Fleet Manager Overrides
-* **Automatic Ingestion**: Statically configured nodes in `config.toml` are automatically synced into the browser's UI (appearing in **Fleet Control** and the **Paw Menu**).
-* **Auto-Syncing Updates**: Modifying a node in `config.toml` (e.g. changing `start_path` or `url`) automatically updates the browser on next load, avoiding stale cached paths.
-* **User Overrides**: Users can customize a static node in the **Fleet Manager** (changing its start directory, display name, color accent, or routing mode) and click **Save Profile**. This tags the node with `user_override: true` and preserves personal preferences over `config.toml`.
-* **One-Click Reset**: To discard custom overrides and revert to `config.toml` settings, click the amber **Reset** button (`rotate-ccw`) on the node card in Fleet Manager.
+### 3. Your Own Changes to a Machine
+* **Listed by Brum**: machines that joined with a code, were added by address, or are written in `config.toml` are listed by the server and show in **Fleet Control** and the **Places & Fleet** menu for everyone.
+* **Your changes**: **Edit** on a machine's card (name, colour, groups, start folder, address) changes only how your browser shows and opens it. The card is then marked **Changed here**.
+* **Undo**: **Edit → Undo my changes** forgets them, so the machine shows as Brum lists it again. Changes to `config.toml` (such as `start_path` or `url`) reach the browser on its next load, unless you changed that machine yourself.
 
 ### 4. One Machine, Several Systems or Addresses
 A machine that boots more than one system (for example Linux as `griffon` and Windows as `wingriff`) needs only one Fleet entry:
 * **Addresses**: list them in `urls`. The existing `url` still works and counts as the first address. The hub uses the address that answered last; when it stops answering, the others are tried again in order. The answer is kept for a minute, so not every request tries every address.
 * **Start folder per system**: under `[fleet.nodes.start_paths]`, give a folder for `linux`, `windows` or `macos`. Brum picks the one for the system the machine reports when it is pinged; `start_path` is used when none matches.
 * **Folders from the other system**: a folder remembered while the machine ran one system (such as `C:\Users\bolt`) is not tried while it runs the other. The panel opens that system's start folder instead.
-* **Fleet list and manager**: the entry shows a badge for the running system and which address is in use ("address 2 of 2"). In the Fleet manager, type several addresses separated by commas, and a start folder per system. Test Connection tries them in order and says which one answered.
+* **Fleet list and manager**: the entry shows a badge for the running system and which address is in use ("address 2 of 2"). In Fleet Control → Edit → Connection (advanced), type several addresses separated by commas; the start folder per system is in the same form. **Check now** tries them in order and says which one answered.
 * **Older saved entries**: if you had one entry per hostname, both are merged into the one entry from `config.toml` the next time the page loads.
 * **Token**: one token (or the shared signing secret) for all addresses of the machine.
 
